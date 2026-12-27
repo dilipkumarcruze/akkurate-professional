@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { createPortal, flushSync } from 'react-dom';
 import {
   ArrowRight,
   BarChart3,
@@ -57,9 +57,9 @@ const NAV_LINKS = [
   { id: 'services', label: 'Services', href: '#services' },
   { id: 'solutions', label: 'Solutions', href: '#solutions' },
   { id: 'work', label: 'Work', href: '#work' },
+  { id: 'clients', label: 'Clients', href: '#clients' },
   { id: 'insights', label: 'Blog', href: '#insights' },
   { id: 'industries', label: 'Industries', href: '#industries' },
-  { id: 'clients', label: 'Clients', href: '#clients' },
 ];
 
 const HERO_CHAPTER_META = [
@@ -289,6 +289,15 @@ const CORE_CAPABILITIES = [
     kpis: [{ l: 'Brand Kits', v: '16+' }, { l: 'Reply Time', v: '< 5s' }, { l: 'Retention', v: '99.4%' }], goal: 'Branding & UI/UX',
     accent: 'from-[#1D349A] to-[#C6A86B]',
   },
+];
+
+const BOOKING_DISCIPLINES = [
+  { id: 'seo', label: 'SEO, AEO & GEO', goal: 'SEO, AEO & GEO' },
+  { id: 'web', label: 'Web & E-Commerce', goal: 'Website & E-Commerce' },
+  { id: 'ads', label: 'Paid Ads & LinkedIn', goal: 'Paid Ads & LinkedIn' },
+  { id: 'apps', label: 'Mobile Apps & Cloud', goal: 'Mobile Apps & Cloud' },
+  { id: 'brand', label: 'Brand Identity', goal: 'Logo & Brand Identity' },
+  { id: 'crm', label: 'WhatsApp & CRM Automation', goal: 'WhatsApp & CRM Automation' },
 ];
 
 const SOLUTIONS_PANELS = [
@@ -1225,7 +1234,7 @@ function SolutionForegroundImage({ kind, alt = '', isActive = false }) {
         {kind === 'content' && (
           <g>
             <rect x="52" y="18" width="224" height="144" rx="12" fill="rgba(10,16,34,0.92)" stroke="rgba(198,168,107,0.38)" />
-            <text x="70" y="40" fill="#C6A86B" fontFamily="Cormorant Garamond, Georgia, serif" fontStyle="italic" fontSize="15" fontWeight="600">
+            <text x="70" y="40" fill="#C6A86B" fontFamily="Plus Jakarta Sans, Inter, sans-serif" fontStyle="normal" fontSize="15" fontWeight="600">
               Narrative That Converts
             </text>
             {[
@@ -2640,11 +2649,11 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
     <section
       id="hero"
       ref={runwayRef}
-      className={reduced ? 'relative w-full' : 'relative w-full h-[920vh] md:h-[1080vh]'}
+      className={reduced ? 'relative w-full' : 'relative w-full h-[480vh] sm:h-[680vh] md:h-[1080vh]'}
       style={{ backgroundColor: sectionBg }}
     >
       <div
-        className={reduced ? 'relative min-h-[100dvh] w-full overflow-hidden' : 'sticky top-0 h-[100dvh] w-full overflow-hidden'}
+        className={reduced ? 'relative min-h-[100dvh] w-full overflow-hidden flex flex-col justify-center' : 'sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col justify-center'}
         style={{ backgroundColor: sectionBg, transition: 'background-color 350ms ease' }}
       >
         <div
@@ -2657,7 +2666,7 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
           }}
         />
 
-        <div className="relative max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-10 pt-[72px] pb-[52px] grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+        <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-[72px] pb-6 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center">
           {/* LEFT NARRATIVE COLUMN */}
           <div className="lg:col-span-5 relative min-h-[215px] sm:min-h-[270px] flex items-center">
             <div style={{ opacity: c1Op, transform: `translate3d(0, ${(1 - c1Op) * 20}px, 0)`, pointerEvents: activeChapter === 0 ? 'auto' : 'none' }} className="absolute inset-x-0 space-y-3.5 sm:space-y-4">
@@ -2781,8 +2790,7 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
           </div>
 
           {/* RIGHT VISUAL STAGE COLUMN */}
-          <div className="lg:col-span-7 relative w-full h-[320px] sm:h-[385px] lg:h-[min(450px,calc(100dvh-130px))] flex items-center justify-center">
-            <div style={{ pointerEvents: activeChapter === 0 ? 'auto' : 'none' }} className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+          <div className="lg:col-span-7 relative w-full h-[235px] sm:h-[375px] lg:h-[min(500px,calc(100dvh-112px))] flex items-center justify-center">            <div style={{ pointerEvents: activeChapter === 0 ? 'auto' : 'none' }} className="absolute inset-0 flex flex-col items-center justify-center gap-3">
               <div
                 style={{
                   opacity: c1Op,
@@ -2916,42 +2924,7 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
         </div>
 
         {/* Bottom Interactive Chapter Progress Bar */}
-        <div className="absolute bottom-2.5 inset-x-0 z-20 flex justify-center px-4 pointer-events-none">
-          <div
-            className={`pointer-events-auto inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 rounded-full border backdrop-blur-md shadow-md ${
-              darkMode ? 'bg-[#0A1022]/85 border-[#C6A86B]/25' : 'bg-[#FCFBF8]/90 border-[#0B1226]/12'
-            }`}
-          >
-            {HERO_CHAPTER_META.map((ch, idx) => {
-              const isAct = activeChapter === idx;
-              const fill = idx < activeChapter ? 1 : isAct ? chapterProgressList[idx] : 0;
-              return (
-                <button
-                  key={ch.num}
-                  type="button"
-                  onClick={() => jumpToChapter(idx)}
-                  className={`relative overflow-hidden px-2.5 sm:px-3.5 py-1 rounded-full font-mono text-[9.5px] sm:text-[10px] font-bold tracking-[0.08em] transition-colors cursor-pointer ${
-                    isAct
-                      ? darkMode ? 'text-[#F5F3EE]' : 'text-[#0B1226]'
-                      : bodyCls
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-0 rounded-full origin-left ${
-                      darkMode ? 'bg-[#C6A86B]/22' : 'bg-[#1D349A]/12'
-                    }`}
-                    style={{ transform: `scaleX(${fill.toFixed(4)})` }}
-                  />
-                  <span className="relative z-10 inline-flex items-center gap-1.5">
-                    <span className={isAct ? accentTextCls : 'opacity-60'}>{ch.num}</span>
-                    <span className="hidden sm:inline">{ch.label}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        
       </div>
     </section>
   );
@@ -3051,6 +3024,16 @@ const ABOUT_CARD_STYLES = {
   linkedin: { metric: 'B2B PIPELINE', code: '06' },
 };
 
+const ABOUT_CARD_IMAGES = {
+  mkt: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-sfM2ByRp_LCl4uV28AFtYlFZnqGv-2GhHdc9ReqZ8w&s=10',
+  // Replace the 4 URLs below by right-clicking each Pinterest image → "Copy image address" (i.pinimg.com/...)
+  dev: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCZcO372wXxwFEmkwgi0Eek7VdDfNBDfKmTf9MeH0NLA&s=10',
+  brand: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbKHKDagQnpmEo3M_eh5-bfpSmZjz4Bpkf_vy9Mv7VZA&s=10',
+  ai: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFTqI1nQKjzbm7PgXDBvTThnR3loNMGHI_c9LwrRDJOROKKoWlIdaUN24&s=10',
+  bi: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQA96Ts1oDXwGwJ72QiHAqUbxajxHBkasOs5IHe-hwBNg&s=10',
+  linkedin: 'https://media.licdn.com/dms/image/v2/D5612AQHtWkhFHTWSOw/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1710753718823?e=2147483647&v=beta&t=5cG0SEe0wDrjh6LfE99wRD_6wC_CoRdeyEXsmZQ15xs',
+};
+
 function AboutSection({ darkMode, reduced, onOpenBooking }) {
   const sectionRef = useRef(null);
   const [inView, setInView] = useState(false);
@@ -3114,9 +3097,8 @@ function AboutSection({ darkMode, reduced, onOpenBooking }) {
   const activeCapStyle = hoveredCap ? ABOUT_CARD_STYLES[hoveredCap] : null;
 
   return (
-    <section id="about" ref={sectionRef} className="scroll-mt-24 py-10 lg:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-        {/* LEFT COLUMN: Full-Height Animated Growth Box Matching Right Content */}
+    <section id="about" ref={sectionRef} className="scroll-mt-24 py-6 lg:py-7 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch">
         <div
           className="lg:col-span-5 flex flex-col"
           style={{
@@ -3133,52 +3115,48 @@ function AboutSection({ darkMode, reduced, onOpenBooking }) {
               transform: `rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg)`,
               transition: tilt.active ? 'transform 110ms ease-out' : 'transform 560ms cubic-bezier(0.22,1,0.36,1)',
             }}
-            className="relative h-full flex-1 flex flex-col justify-between gap-4 overflow-hidden rounded-[26px] bg-gradient-to-br from-[#0B1226] via-[#12204D] to-[#060B18] text-[#F5F3EE] p-5 sm:p-6 shadow-[0_28px_70px_-20px_rgba(5,8,17,0.62)] border border-[#C6A86B]/30"
+            className="relative h-full flex-1 flex flex-col justify-between gap-3 overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0B1226] via-[#12204D] to-[#060B18] text-[#F5F3EE] p-4 sm:p-5 shadow-[0_28px_70px_-20px_rgba(5,8,17,0.62)] border border-[#C6A86B]/30"
           >
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 transition-opacity duration-300" style={{ opacity: tilt.active ? 1 : 0.45, background: `radial-gradient(320px circle at ${tilt.mx}% ${tilt.my}%, rgba(198,168,107,0.24), transparent 65%)` }} />
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.1]" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.8) 1px, transparent 1px)', backgroundSize: '22px 22px' }} />
 
-            {/* Top Status Row */}
             <div className="relative z-10 flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/8 border border-[#C6A86B]/35 backdrop-blur-sm font-mono text-[10px] font-bold tracking-[0.16em] text-[#C6A86B]">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/8 border border-[#C6A86B]/35 backdrop-blur-sm font-mono text-[9.5px] font-bold tracking-[0.16em] text-[#C6A86B]">
                 <span className="w-2 h-2 rounded-full bg-[#C6A86B] ch4-dot-pulse" />
                 {hoveredCap ? activeCapStyle?.metric : 'LIVE GROWTH LIFT'}
               </span>
-              <span className="font-mono text-[11px] font-semibold text-white/70">{activeMonth.m} · {activeMonth.roas}</span>
+              <span className="font-mono text-[10.5px] font-semibold text-white/70">{activeMonth.m} · {activeMonth.roas}</span>
             </div>
 
-            {/* Primary Lift + ROAS */}
             <div className="relative z-10 flex items-end justify-between gap-4">
               <div>
-                <div className="font-display font-bold text-5xl sm:text-6xl tracking-[-0.03em] leading-none">
+                <div className="font-display font-bold text-4xl sm:text-5xl tracking-[-0.03em] leading-none">
                   {inView && hoveredBar !== 5 ? activeMonth.lift : `+${count.lift}%`}
                 </div>
-                <div className="text-[13px] text-[#E5D3A6] mt-1.5 font-semibold">{activeMonth.note}</div>
+                <div className="text-[12px] text-[#E5D3A6] mt-1 font-semibold">{activeMonth.note}</div>
               </div>
-              <div className="text-right px-3.5 py-2 rounded-2xl bg-white/6 border border-[#C6A86B]/25 backdrop-blur-sm">
-                <div className="font-display font-bold text-2xl text-[#C6A86B] leading-none">{hoveredBar !== 5 ? activeMonth.roas : `${count.roas}×`}</div>
-                <div className="text-[11px] text-white/75 mt-1">Blended ROAS</div>
+              <div className="text-right px-3 py-1.5 rounded-2xl bg-white/6 border border-[#C6A86B]/25 backdrop-blur-sm">
+                <div className="font-display font-bold text-xl text-[#C6A86B] leading-none">{hoveredBar !== 5 ? activeMonth.roas : `${count.roas}×`}</div>
+                <div className="text-[10px] text-white/75 mt-0.5">Blended ROAS</div>
               </div>
             </div>
 
-            {/* Phase Description & Live Telemetry Breakdown */}
-            <div className="relative z-10 rounded-2xl bg-white/[0.045] border border-white/10 p-3.5 space-y-3">
-              <p className="text-[12.5px] sm:text-[13px] text-[#CBD5E1] leading-[1.58]">
+            <div className="relative z-10 rounded-2xl bg-white/[0.045] border border-white/10 p-3 space-y-2">
+              <p className="text-[12px] text-[#CBD5E1] leading-[1.5]">
                 {activeMonth.detail}
               </p>
-              <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-white/10">
+              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10">
                 {activeMonth.stats.map((st) => (
-                  <div key={st.l} className="rounded-xl bg-[#060B18]/55 border border-white/8 px-2.5 py-2 text-center">
-                    <div className="font-display font-bold text-[15px] text-[#C6A86B] leading-none">{st.v}</div>
-                    <div className="font-mono text-[8.5px] uppercase tracking-wider text-white/65 mt-1 truncate">{st.l}</div>
+                  <div key={st.l} className="rounded-xl bg-[#060B18]/55 border border-white/8 px-2 py-1.5 text-center">
+                    <div className="font-display font-bold text-[14px] text-[#C6A86B] leading-none">{st.v}</div>
+                    <div className="font-mono text-[8px] uppercase tracking-wider text-white/65 mt-1 truncate">{st.l}</div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Interactive 6-Month Bar Chart */}
-            <div className="relative z-10 pt-1">
-              <div className="flex items-end gap-2.5 h-24 sm:h-28">
+            <div className="relative z-10">
+              <div className="flex items-end gap-2 h-16 sm:h-[72px]">
                 {ABOUT_MONTHS.map((bar, i) => {
                   const isAct = hoveredBar === i;
                   return (
@@ -3188,7 +3166,7 @@ function AboutSection({ darkMode, reduced, onOpenBooking }) {
                       onMouseEnter={() => setHoveredBar(i)}
                       onFocus={() => setHoveredBar(i)}
                       aria-label={`${bar.m}: ${bar.lift} growth lift`}
-                      className="group flex-1 h-full flex flex-col justify-end items-center gap-1.5 cursor-pointer outline-none"
+                      className="group flex-1 h-full flex flex-col justify-end items-center gap-1 cursor-pointer outline-none"
                     >
                       <span
                         style={{
@@ -3201,50 +3179,49 @@ function AboutSection({ darkMode, reduced, onOpenBooking }) {
                           isAct ? 'bg-gradient-to-t from-[#C6A86B] to-[#F1E2BE] shadow-[0_0_20px_rgba(198,168,107,0.45)]' : 'bg-white/18 group-hover:bg-white/32'
                         }`}
                       />
-                      <span className={`font-mono text-[10px] font-bold transition-colors ${isAct ? 'text-[#C6A86B]' : 'text-white/50'}`}>{bar.m}</span>
+                      <span className={`font-mono text-[9.5px] font-bold transition-colors ${isAct ? 'text-[#C6A86B]' : 'text-white/50'}`}>{bar.m}</span>
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            {/* Bottom Summary Bar */}
-            <div className="relative z-10 flex items-center justify-between gap-3 pt-3.5 border-t border-white/12 text-[13px] text-white/85">
+            <div className="relative z-10 flex items-center justify-between gap-3 pt-2.5 border-t border-white/12 text-[12px] text-white/85">
               <span><strong className="text-[#C6A86B]">{count.speed}% faster turnaround</strong> uniting AI workflows with senior human execution.</span>
-              <span className="shrink-0 w-9 h-9 rounded-full bg-white/8 border border-[#C6A86B]/30 flex items-center justify-center"><TrendingUp className="w-4 h-4 text-[#C6A86B]" /></span>
+              <span className="shrink-0 w-8 h-8 rounded-full bg-white/8 border border-[#C6A86B]/30 flex items-center justify-center"><TrendingUp className="w-3.5 h-3.5 text-[#C6A86B]" /></span>
             </div>
           </div>
         </div>
 
-        {/* RIGHT COLUMN */}
         <div
-          className="lg:col-span-7 flex flex-col justify-between space-y-3.5"
+          className="lg:col-span-7 flex flex-col justify-between space-y-3"
           style={{
             opacity: inView ? 1 : 0,
             transform: inView ? 'translate3d(0,0,0)' : 'translate3d(24px, 16px, 0)',
             transition: 'opacity 680ms ease 100ms, transform 760ms cubic-bezier(0.22,1,0.36,1) 100ms',
           }}
         >
-          <div className="space-y-3.5">
+          <div className="space-y-2.5">
             <SectionEyebrow label="About Us" />
 
-            <h2 className="font-display font-bold text-3xl sm:text-5xl leading-[1.05] tracking-[-0.025em] text-[var(--ink)]">
+            <h2 className="font-display font-bold text-2xl sm:text-4xl xl:text-[40px] leading-[1.06] tracking-[-0.03em] text-[var(--ink)]">
               Bored of campaigns?
               <br />
-              <span className="font-serif-lux italic font-medium text-[var(--accent)]">
+              <span className="font-serif-lux font-bold text-[var(--accent)]">
                 We engineer compounding growth.
               </span>
             </h2>
 
-            <p className="text-[15.5px] text-[var(--muted)] leading-[1.65] max-w-2xl">
+            <p className="text-[14px] sm:text-[14.5px] text-[var(--muted)] leading-[1.58] max-w-2xl">
               From software architecture and AI automation to brand identity and performance marketing, every growth discipline operates under one roof—quietly synchronized around revenue.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 pt-0.5">
             {CAPABILITY_STRIP.map((item, idx) => {
               const Icon = item.icon;
               const st = ABOUT_CARD_STYLES[item.id] || { metric: 'BESPOKE', code: `0${idx + 1}` };
+              const imgUrl = ABOUT_CARD_IMAGES[item.id];
               return (
                 <button
                   key={item.id}
@@ -3257,26 +3234,63 @@ function AboutSection({ darkMode, reduced, onOpenBooking }) {
                     transform: inView ? 'translate3d(0,0,0)' : 'translate3d(0, 16px, 0)',
                     transition: `opacity 560ms ease ${140 + idx * 65}ms, transform 620ms cubic-bezier(0.22,1,0.36,1) ${140 + idx * 65}ms, border-color 280ms ease`,
                   }}
-                  className="group lux-card relative overflow-hidden text-left p-3.5 rounded-2xl hover:border-[#C6A86B]/70 hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-[116px]"
+                  className="group relative overflow-hidden text-left rounded-2xl border border-[var(--border)] hover:border-[#C6A86B] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-[142px] bg-[var(--surface)] shadow-sm"
                 >
-                  <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#C6A86B] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <div className="w-8 h-8 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--accent)] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <span className="font-mono text-[10px] font-semibold tracking-[0.16em] text-[var(--muted)]">
-                        {st.code}
-                      </span>
+                  {/* Full-Bleed Clear Image (~75% Visible) */}
+                  {imgUrl && (
+                    <img
+                      src={imgUrl}
+                      alt={item.label}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                  )}
+
+                  {/* Top Row: Icon + Number */}
+                  <div className="relative z-10 flex items-center justify-between p-2 pb-0">
+                    <div
+                      className={`w-6 h-6 rounded-lg backdrop-blur-md border flex items-center justify-center transition-transform duration-300 group-hover:scale-105 ${
+                        darkMode
+                          ? 'bg-[#060B18]/65 border-white/20 text-[#C6A86B]'
+                          : 'bg-white/80 border-white/90 text-[#1D349A] shadow-xs'
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
                     </div>
-                    <div>
-                      <div className="font-display font-bold text-[14.5px] leading-snug text-[var(--ink)]">{item.label}</div>
-                      <div className="text-[12px] text-[var(--muted)] mt-0.5 leading-snug">{item.sub}</div>
-                    </div>
+                    <span
+                      className={`px-1.5 py-0.5 rounded-full backdrop-blur-md border font-mono text-[8.5px] font-bold tracking-[0.12em] ${
+                        darkMode
+                          ? 'bg-[#060B18]/65 border-white/15 text-white/90'
+                          : 'bg-white/80 border-white/90 text-[#0B1226] shadow-xs'
+                      }`}
+                    >
+                      {st.code}
+                    </span>
                   </div>
-                  <div className="pt-2 flex items-center justify-between text-[11px] font-mono font-semibold tracking-wider uppercase text-[var(--accent)]">
-                    <span>Inquire</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+
+                  {/* Compact Bottom Text Strip (~25% Height, Light Frosted Blur Only Behind Text) */}
+                  <div
+                    className={`relative z-10 mt-auto px-2.5 py-2 backdrop-blur-md border-t ${
+                      darkMode
+                        ? 'bg-[#060B18]/72 border-white/15'
+                        : 'bg-white/78 border-white/75'
+                    }`}
+                  >
+                    <div
+                      className={`font-display font-bold text-[12.5px] leading-tight truncate ${
+                        darkMode ? 'text-white' : 'text-[#0B1226]'
+                      }`}
+                    >
+                      {item.label}
+                    </div>
+                    <div
+                      className={`text-[10.5px] mt-0.5 leading-tight truncate ${
+                        darkMode ? 'text-white/80' : 'text-[#334155]'
+                      }`}
+                    >
+                      {item.sub}
+                    </div>
                   </div>
                 </button>
               );
@@ -3285,12 +3299,12 @@ function AboutSection({ darkMode, reduced, onOpenBooking }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-5">
+      <div className="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-3 pt-4 pb-1 -mx-4 px-4 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-3.5 md:pt-4">
         {ABOUT_PILLARS.map((pillar, idx) => (
-          <article key={pillar.title} className="lux-card rounded-2xl p-4">
-            <span className="font-mono text-[10.5px] font-bold tracking-[0.18em] text-[var(--accent)]">0{idx + 1} · PRINCIPLE</span>
-            <h3 className="font-display font-bold text-[16px] leading-snug text-[var(--ink)] mt-1.5">{pillar.title}</h3>
-            <p className="text-[13.5px] leading-relaxed text-[var(--muted)] mt-1.5">{pillar.desc}</p>
+          <article key={pillar.title} className="lux-card snap-center shrink-0 w-[82vw] max-w-[300px] md:w-auto md:max-w-none rounded-2xl p-3.5">
+            <span className="font-mono text-[10px] font-bold tracking-[0.18em] text-[var(--accent)]">0{idx + 1} · PRINCIPLE</span>
+            <h3 className="font-display font-bold text-[15px] leading-snug text-[var(--ink)] mt-1">{pillar.title}</h3>
+            <p className="text-[12.5px] leading-relaxed text-[var(--muted)] mt-1">{pillar.desc}</p>
           </article>
         ))}
       </div>
@@ -3476,30 +3490,31 @@ function CoreGrowthSection({ darkMode, reduced, onOpenBooking }) {
       className={
         useStickyStage
           ? 'relative w-full lg:h-[420vh] border-y border-[var(--border)] bg-[var(--card)]/60'
-          : 'scroll-mt-24 py-12 sm:py-16 border-y border-[var(--border)] bg-[var(--card)]/60'
+          : 'scroll-mt-24 py-10 sm:py-14 border-y border-[var(--border)] bg-[var(--card)]/60'
       }
     >
       <div
         className={
-          useStickyStage
-            ? 'lg:sticky lg:top-0 lg:h-[100dvh] w-full flex items-center overflow-hidden'
-            : 'w-full'
-        }
-      >
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:pt-[68px] lg:pb-8 xl:pb-12">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-4 lg:mb-3">
-            <div className="space-y-1.5 max-w-2xl">
+        useStickyStage
+          ? 'lg:sticky lg:top-0 lg:h-[100dvh] w-full flex items-start overflow-hidden'
+          : 'w-full'
+      }
+    >
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:pt-[82px] lg:pb-4">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 mb-3 lg:mb-2.5">
+            <div className="space-y-1 max-w-2xl">
               <SectionEyebrow label="Core Growth System" />
-              <h2 className="font-display font-bold text-3xl sm:text-4xl xl:text-[44px] tracking-[-0.025em] leading-[1.06] text-[var(--ink)]">
-                Must-Haves to Scale{' '}
-                <span className="font-serif-lux italic font-medium text-[var(--accent)]">
-                  Your Enterprise
-                </span>
-              </h2>
+              <h2 className="font-display font-bold text-2xl sm:text-3xl xl:text-[36px] tracking-[-0.03em] leading-[1.08] text-[var(--ink)]">
+              Must-Haves to Scale
+              <br />
+              <span className="font-serif-lux font-bold text-[var(--accent)]">
+                Your Enterprise
+              </span>
+            </h2>
             </div>
 
             {useStickyStage && (
-              <div className="inline-flex items-center px-3 py-1 rounded-full bg-[var(--surface)] border border-[var(--border)] font-mono text-[10.5px] font-bold tracking-[0.16em] text-[var(--accent)] shrink-0">
+              <div className="inline-flex items-center px-3 py-1 rounded-full bg-[var(--surface)] border border-[var(--border)] font-mono text-[10px] font-bold tracking-[0.16em] text-[var(--accent)] shrink-0">
                 PILLAR 0{activeIdx + 1} / 0{CORE_CAPABILITIES.length}
               </div>
             )}
@@ -3521,9 +3536,8 @@ function CoreGrowthSection({ darkMode, reduced, onOpenBooking }) {
             </div>
           )}
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-            {/* LEFT COLUMN: Clean Crisp Title Boxes (Zero Progress Lines) */}
-            <div className="hidden lg:flex lg:col-span-4 flex-col gap-2.5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
+            <div className="hidden lg:flex lg:col-span-4 flex-col gap-2">
               {CORE_CAPABILITIES.map((cap, idx) => {
                 const isAct = activeIdx === idx;
                 const isDone = idx < activeIdx;
@@ -3536,7 +3550,7 @@ function CoreGrowthSection({ darkMode, reduced, onOpenBooking }) {
                     }}
                     type="button"
                     onClick={() => jumpToPillar(idx)}
-                    className={`group relative overflow-hidden text-left px-4 py-3.5 rounded-2xl border transition-[background-color,border-color,box-shadow,opacity] duration-300 cursor-pointer ${
+                    className={`group relative overflow-hidden text-left px-3.5 py-2.5 rounded-2xl border transition-[background-color,border-color,box-shadow,opacity] duration-300 cursor-pointer ${
                       isAct
                         ? 'lux-card border-[#C6A86B]/85 shadow-[0_16px_36px_-20px_rgba(198,168,107,0.35)] opacity-100'
                         : isDone
@@ -3556,7 +3570,7 @@ function CoreGrowthSection({ darkMode, reduced, onOpenBooking }) {
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
                         <span
-                          className={`font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg shrink-0 transition-colors duration-300 ${
+                          className={`font-mono text-[10.5px] font-bold px-2 py-1 rounded-lg shrink-0 transition-colors duration-300 ${
                             isAct
                               ? 'bg-[#0B1226] text-[#C6A86B] border border-[#C6A86B]/45'
                               : isDone
@@ -3567,10 +3581,10 @@ function CoreGrowthSection({ darkMode, reduced, onOpenBooking }) {
                           {cap.num}
                         </span>
                         <div className="min-w-0">
-                          <div className="font-display font-bold text-[14.5px] text-[var(--ink)] truncate">
+                          <div className="font-display font-bold text-[13.5px] text-[var(--ink)] truncate">
                             {cap.label}
                           </div>
-                          <div className="text-[11.5px] text-[var(--muted)] truncate">
+                          <div className="text-[11px] text-[var(--muted)] truncate">
                             {cap.short}
                           </div>
                         </div>
@@ -3591,7 +3605,7 @@ function CoreGrowthSection({ darkMode, reduced, onOpenBooking }) {
 
             <div className="lg:col-span-8">
               {useStickyStage ? (
-                <div className="relative h-[min(425px,calc(100dvh-195px))] min-h-[345px] overflow-hidden -mx-3 px-3 pt-7 pb-1">
+                <div className="relative h-[min(365px,calc(100dvh-195px))] min-h-[315px] overflow-hidden -mx-3 px-3 pt-6 pb-1">
                   <div className="relative w-full h-full">
                     {CORE_CAPABILITIES.map((cap, idx) => {
                       const isFront = activeIdx === idx;
@@ -3608,37 +3622,30 @@ function CoreGrowthSection({ darkMode, reduced, onOpenBooking }) {
                             opacity: idx === 0 ? 1 : 0,
                             backfaceVisibility: 'hidden',
                           }}
-                          className={`lux-card absolute inset-0 rounded-[26px] p-5 xl:p-7 flex flex-col justify-between overflow-hidden will-change-transform transition-[border-color,box-shadow] duration-300 ${
+                          className={`lux-card absolute inset-0 rounded-[24px] p-4 xl:p-5 flex flex-col justify-between overflow-hidden will-change-transform transition-[border-color,box-shadow] duration-300 ${
                             isFront
                               ? 'border-[#C6A86B]/75 shadow-[0_24px_56px_-24px_rgba(5,8,17,0.38)]'
                               : 'cursor-pointer border-[var(--border)] hover:border-[#C6A86B]/60'
                           }`}
                         >
-                          <div
-                            aria-hidden="true"
-                            className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#1D349A] via-[#C6A86B] to-transparent"
-                          />
-                          <div
-                            aria-hidden="true"
-                            className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full opacity-12 blur-3xl"
-                            style={{ background: darkMode ? '#C6A86B' : '#1D349A' }}
-                          />
+                          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#1D349A] via-[#C6A86B] to-transparent" />
+                          <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full opacity-12 blur-3xl" style={{ background: darkMode ? '#C6A86B' : '#1D349A' }} />
 
                           <div className="relative z-10 flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface)] border border-[var(--border)] font-mono text-[10px] font-bold tracking-[0.14em] text-[var(--accent)]">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface)] border border-[var(--border)] font-mono text-[9.5px] font-bold tracking-[0.14em] text-[var(--accent)]">
                               <span className="w-1.5 h-1.5 rounded-full bg-[#C6A86B] ch4-dot-pulse" />
                               {cap.num} · {cap.badge}
                             </span>
-                            <span className="font-mono text-[11px] font-semibold text-[var(--muted)]">
+                            <span className="font-mono text-[10.5px] font-semibold text-[var(--muted)]">
                               {idx + 1} / {CORE_CAPABILITIES.length}
                             </span>
                           </div>
 
-                          <div className="relative z-10 space-y-1.5">
-                            <h3 className="font-display font-bold text-2xl xl:text-[31px] tracking-[-0.02em] leading-[1.1] text-[var(--ink)]">
+                          <div className="relative z-10 space-y-1">
+                            <h3 className="font-display font-bold text-xl xl:text-[26px] tracking-[-0.025em] leading-[1.12] text-[var(--ink)]">
                               {cap.title}
                             </h3>
-                            <p className="text-[13.5px] xl:text-[14.5px] text-[var(--muted)] leading-[1.58] max-w-2xl">
+                            <p className="text-[13px] xl:text-[13.5px] text-[var(--muted)] leading-[1.52] max-w-2xl">
                               {cap.desc}
                             </p>
                           </div>
@@ -3647,7 +3654,7 @@ function CoreGrowthSection({ darkMode, reduced, onOpenBooking }) {
                             {cap.checks.map((ck) => (
                               <div
                                 key={ck}
-                                className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-[12.5px] font-medium text-[var(--ink)]"
+                                className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-[12px] font-medium text-[var(--ink)]"
                               >
                                 <CheckCircle2 className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
                                 <span className="truncate">{ck}</span>
@@ -3655,14 +3662,14 @@ function CoreGrowthSection({ darkMode, reduced, onOpenBooking }) {
                             ))}
                           </div>
 
-                          <div className="relative z-10 flex items-center justify-between gap-4 pt-3.5 border-t border-[var(--border)]">
-                            <div className="flex flex-wrap gap-5 xl:gap-6">
+                          <div className="relative z-10 flex items-center justify-between gap-4 pt-3 border-t border-[var(--border)]">
+                            <div className="flex flex-wrap gap-5">
                               {cap.kpis.map((k) => (
                                 <div key={k.l}>
-                                  <div className="font-display font-bold text-xl xl:text-[26px] text-[var(--accent)] leading-none">
+                                  <div className="font-display font-bold text-lg xl:text-[22px] text-[var(--accent)] leading-none">
                                     {k.v}
                                   </div>
-                                  <div className="text-[10.5px] font-semibold text-[var(--muted)] mt-1">
+                                  <div className="text-[10px] font-semibold text-[var(--muted)] mt-1">
                                     {k.l}
                                   </div>
                                 </div>
@@ -3674,7 +3681,7 @@ function CoreGrowthSection({ darkMode, reduced, onOpenBooking }) {
                                 e.stopPropagation();
                                 onOpenBooking(cap.goal);
                               }}
-                              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-[12.5px] font-semibold shadow-lg transition cursor-pointer border shrink-0 ${
+                              className={`inline-flex items-center gap-2 px-5 py-2 rounded-full text-[12px] font-semibold shadow-lg transition cursor-pointer border shrink-0 ${
                                 darkMode
                                   ? 'bg-[#C6A86B] text-[#050811] hover:bg-[#E5D3A6] border-[#C6A86B]'
                                   : 'bg-[#0B1226] text-[#F5F3EE] hover:bg-[#1D349A] border-[#C6A86B]/40'
@@ -3694,12 +3701,9 @@ function CoreGrowthSection({ darkMode, reduced, onOpenBooking }) {
                     <article
                       id={`core-pillar-card-${idx}`}
                       key={cap.id}
-                      className="lux-card relative overflow-hidden rounded-[26px] p-5 sm:p-7 space-y-4"
+                      className="lux-card relative overflow-hidden rounded-[24px] p-5 sm:p-6 space-y-4"
                     >
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-[#1D349A] via-[#C6A86B] to-transparent"
-                      />
+                      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-[#1D349A] via-[#C6A86B] to-transparent" />
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface)] border border-[var(--border)] font-mono text-[10px] font-bold tracking-[0.14em] text-[var(--accent)]">
                           {cap.num} · {cap.badge}
@@ -3713,10 +3717,10 @@ function CoreGrowthSection({ darkMode, reduced, onOpenBooking }) {
                         <h3 className="font-display font-bold text-2xl sm:text-3xl leading-[1.12] text-[var(--ink)]">
                           {cap.title}
                         </h3>
-                        <p className="text-[14.5px] text-[var(--muted)] leading-[1.65]">{cap.desc}</p>
+                        <p className="text-[14px] text-[var(--muted)] leading-[1.6]">{cap.desc}</p>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {cap.checks.map((ck) => (
                           <div
                             key={ck}
@@ -3728,7 +3732,7 @@ function CoreGrowthSection({ darkMode, reduced, onOpenBooking }) {
                         ))}
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-4 pt-3.5 border-t border-[var(--border)]">
+                      <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-[var(--border)]">
                         <div className="flex flex-wrap gap-5">
                           {cap.kpis.map((k) => (
                             <div key={k.l}>
@@ -4903,6 +4907,81 @@ function CaseStudyPlate({ id, metric, category, darkMode }) {
   );
 }
 
+const DELIVERY_WORKFLOW_STEPS = [
+  {
+    num: '01',
+    tag: 'ORGANIC GROWTH',
+    label: 'SEO, AEO & GEO',
+    desc: 'Capture high-intent search demand with technical audits, authority content clusters, and AI citation dominance.',
+    outcome: '+280% Organic Lift',
+    timeline: 'Weeks 1–4',
+    goal: 'SEO, AEO & GEO',
+  },
+  {
+    num: '02',
+    tag: 'WEB ENGINEERING',
+    label: 'Web Platform Development',
+    desc: 'Design and ship responsive React, Next.js, and CMS websites built for conversion, SEO readiness, and sub-second speed.',
+    outcome: '0.8s Load Speed',
+    timeline: 'Weeks 2–5',
+    goal: 'Website & E-Commerce',
+  },
+  {
+    num: '03',
+    tag: 'PAID ACQUISITION',
+    label: 'Google, YouTube & Meta Ads',
+    desc: 'Scale predictable leads and sales through structured Google Search, YouTube, Meta, and retargeting funnels.',
+    outcome: '4.6× Blended ROAS',
+    timeline: 'Live in 7 Days',
+    goal: 'Paid Ads & LinkedIn',
+  },
+  {
+    num: '04',
+    tag: 'AUTOMATION & CRM',
+    label: 'WhatsApp & CRM Automation',
+    desc: 'Engage every inbound inquiry immediately on WhatsApp with automated qualification, CRM sync, and follow-up flows.',
+    outcome: '< 5s Lead Reply',
+    timeline: 'Weeks 2–3',
+    goal: 'WhatsApp & CRM Automation',
+  },
+  {
+    num: '05',
+    tag: 'EXECUTIVE MEDIA',
+    label: 'Social, Video & LinkedIn',
+    desc: 'Combine Reels, corporate films, copywriting, and LinkedIn executive positioning to win trust across decision-makers.',
+    outcome: '+3.8× Executive Reach',
+    timeline: 'Monthly Sprints',
+    goal: 'Paid Ads & LinkedIn',
+  },
+  {
+    num: '06',
+    tag: 'BRAND SYSTEMS',
+    label: 'Logo & Identity Design',
+    desc: 'Craft distinctive geometric logos, color palettes, typography systems, and brand books across digital and print.',
+    outcome: '16+ Flagship Kits',
+    timeline: 'Weeks 1–3',
+    goal: 'Logo & Brand Identity',
+  },
+  {
+    num: '07',
+    tag: 'MOBILE ENGINEERING',
+    label: 'Mobile App Development',
+    desc: 'Build reliable cross-platform and native mobile apps with authentication, notifications, and Razorpay checkout.',
+    outcome: 'iOS + Android',
+    timeline: 'Weeks 4–8',
+    goal: 'Mobile Apps & Cloud',
+  },
+  {
+    num: '08',
+    tag: 'CLOUD & DATA',
+    label: 'Cloud, APIs & Data Setup',
+    desc: 'Connect your stack with scalable cloud hosting, custom REST APIs, database architecture, and GA4 CAPI tracking.',
+    outcome: '99.99% Uptime',
+    timeline: 'Production-Ready',
+    goal: 'Mobile Apps & Cloud',
+  },
+];
+
 function GrowthShowcaseSection({ darkMode, onOpenBooking }) {
   const [activeStep, setActiveStep] = useState(0);
   const [flippedCards, setFlippedCards] = useState({});
@@ -4936,74 +5015,73 @@ function GrowthShowcaseSection({ darkMode, onOpenBooking }) {
     e.currentTarget.style.setProperty('--my', `${(e.clientY - r.top).toFixed(0)}px`);
   };
 
-  const currentStep = WHAT_WE_DO_STEPS[activeStep];
+  const currentStep = DELIVERY_WORKFLOW_STEPS[activeStep];
 
   const mosaicCards = [
     {
       id: 'coll-web',
-      title: 'Full-Funnel Web Builds',
-      category: 'Web & Engineering',
-      summary: 'High-speed React & Next.js builds engineered to convert.',
+      title: 'High-Speed Web Builds',
+      category: 'Web Engineering',
+      summary: 'Fast React & Next.js sites built to convert visitors into leads.',
       metric: '0.8s LCP',
-      boxCls: 'sm:col-span-8 row-span-1',
+      boxCls: 'col-span-2 sm:col-span-8 row-span-1',
       from: 'translate3d(-36px, 14px, 0) scale(0.97)',
       delay: '0ms',
     },
     {
       id: 'coll-ga4',
-      title: 'GA4 & CRM Attribution',
-      category: 'Analytics & Sprints',
-      summary: 'Server-side tracking, CRM routing & weekly sprints.',
-      metric: '100% Synced',
-      boxCls: 'sm:col-span-4 row-span-1',
+      title: 'GA4 & CRM Tracking',
+      category: 'Analytics & Attribution',
+      summary: 'Clean conversion tracking, CRM sync, and weekly performance reports.',
+      metric: '100% Tracked',
+      boxCls: 'col-span-1 sm:col-span-4 row-span-1',
       from: 'translate3d(36px, -14px, 0) scale(0.97)',
       delay: '65ms',
     },
     {
       id: 'coll-ads',
-      title: 'Paid Search & Meta Ads',
-      category: 'Performance Marketing',
-      summary: 'Targeted search, Meta & retargeting for measurable ROAS.',
+      title: 'Google & Meta Ad Funnels',
+      category: 'Paid Acquisition',
+      summary: 'Targeted search, Meta, and retargeting ads optimized for ROAS.',
       metric: '4.6× ROAS',
-      boxCls: 'sm:col-span-5 row-span-1',
+      boxCls: 'col-span-1 sm:col-span-5 row-span-1',
       from: 'translate3d(-36px, 0px, 0) scale(0.97)',
       delay: '110ms',
     },
     {
       id: 'coll-logo',
-      title: 'Logo Systems',
-      category: 'Identity & Guidelines',
-      summary: 'Geometric marks, color tokens & brand books.',
+      title: 'Brand Identity Systems',
+      category: 'Logo & Guidelines',
+      summary: 'Memorable marks, color palettes, and ready-to-use brand books.',
       metric: '16+ Kits',
-      boxCls: 'sm:col-span-4 row-span-1',
+      boxCls: 'col-span-1 sm:col-span-4 row-span-1',
       from: 'translate3d(0px, 28px, 0) scale(0.97)',
       delay: '150ms',
     },
     {
       id: 'coll-social',
-      title: 'Social & Reels',
-      category: 'Vertical Video',
-      summary: 'Phone-first Reels, hooks & community retention.',
+      title: 'Social Media & Reels',
+      category: 'Short-Form Video',
+      summary: 'Scroll-stopping Reels and LinkedIn content that build buyer trust.',
       metric: '+3.8× Reach',
-      boxCls: 'sm:col-span-3 row-span-2 sm:col-start-10 sm:row-start-2',
+      boxCls: 'col-span-1 sm:col-span-3 sm:row-span-2 sm:col-start-10 sm:row-start-2',
       from: 'translate3d(36px, 20px, 0) scale(0.97)',
       delay: '185ms',
     },
     {
       id: 'coll-mobile',
-      title: 'Responsive UX',
-      category: 'Multi-Device UX',
-      summary: 'Seamless layouts across desktop, tablet & mobile.',
+      title: 'Multi-Device UX',
+      category: 'Responsive Design',
+      summary: 'Clean layouts tested across desktop, tablet, and smartphone screens.',
       metric: '98+ Score',
-      boxCls: 'sm:col-span-9 row-span-1',
+      boxCls: 'col-span-2 sm:col-span-9 row-span-1',
       from: 'translate3d(-24px, 32px, 0) scale(0.97)',
       delay: '215ms',
     },
   ];
 
   return (
-    <section id="work" className="scroll-mt-24 py-6 space-y-10">
-      {/* Part A: 01 — Methodology (Architectural Backdrop + On-Landing One-by-One Pop + Micro-Animations) */}
+    <section id="work" className="scroll-mt-24 py-4 space-y-8">
       <div
         ref={methodRef}
         style={{
@@ -5011,7 +5089,7 @@ function GrowthShowcaseSection({ darkMode, onOpenBooking }) {
             ? 'radial-gradient(60% 55% at 14% 10%, rgba(29,52,154,0.38), transparent 68%), radial-gradient(48% 50% at 88% 88%, rgba(198,168,107,0.16), transparent 70%), linear-gradient(155deg, #040814 0%, #0A1430 50%, #050916 100%)'
             : 'radial-gradient(56% 52% at 12% 8%, rgba(29,52,154,0.12), transparent 68%), radial-gradient(50% 48% at 90% 90%, rgba(198,168,107,0.22), transparent 70%), linear-gradient(155deg, #E2E9F5 0%, #ECEFF6 48%, #E6E1D5 100%)',
         }}
-        className="relative overflow-hidden border-y border-[var(--border)] py-10 lg:py-12"
+        className="relative overflow-hidden border-y border-[var(--border)] py-6 lg:py-7"
       >
         <div
           aria-hidden="true"
@@ -5022,7 +5100,6 @@ function GrowthShowcaseSection({ darkMode, onOpenBooking }) {
               : 'linear-gradient(90deg, transparent, rgba(29,52,154,0.11), rgba(198,168,107,0.18), transparent)',
           }}
         />
-
         <div
           aria-hidden="true"
           className="meth-ambient pointer-events-none absolute -inset-x-24 -top-20 h-[420px]"
@@ -5032,7 +5109,6 @@ function GrowthShowcaseSection({ darkMode, onOpenBooking }) {
               : 'radial-gradient(46% 65% at 20% 18%, rgba(29,52,154,0.09), transparent 72%), radial-gradient(40% 60% at 82% 14%, rgba(198,168,107,0.16), transparent 72%)',
           }}
         />
-
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -5049,37 +5125,37 @@ function GrowthShowcaseSection({ darkMode, onOpenBooking }) {
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C6A86B]/65 to-transparent" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#C6A86B]/45 to-transparent" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+            <div className="space-y-1.5 max-w-2xl">
               <SectionEyebrow label="01 — Methodology" />
-              <h2 className="font-display font-bold text-3xl sm:text-5xl leading-[1.05] tracking-[-0.025em] text-[var(--ink)]">
+              <h2 className="font-display font-bold text-2xl sm:text-3xl xl:text-[36px] leading-[1.08] tracking-[-0.03em] text-[var(--ink)]">
                 From Strategy to{' '}
-                <span className="font-serif-lux italic font-medium text-[var(--accent)]">
+                <span className="font-serif-lux font-bold text-[var(--accent)]">
                   Scalable Revenue
                 </span>
               </h2>
-              <p className="text-[15px] sm:text-[16px] text-[var(--muted)] leading-[1.6]">
-                An eight-part operating architecture built for founders and enterprise teams that demand predictable, compounding returns.
+              <p className="text-[13.5px] sm:text-[14px] text-[var(--muted)] leading-[1.5]">
+                An eight-part operating architecture built for founders and teams that want clear execution and measurable returns.
               </p>
             </div>
 
             <MagneticButton
               onClick={() => onOpenBooking(currentStep.goal)}
-              className={`inline-flex items-center gap-2.5 px-7 py-3 rounded-full text-sm font-semibold shadow-lg transition cursor-pointer shrink-0 border ${
+              className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-lg transition cursor-pointer shrink-0 border ${
                 darkMode
                   ? 'bg-[#C6A86B] text-[#050811] hover:bg-[#E5D3A6] border-[#C6A86B]'
                   : 'bg-[#0B1226] text-[#F5F3EE] hover:bg-[#1D349A] border-[#C6A86B]/45'
               }`}
             >
-              Initiate Roadmap <ArrowRight className="w-4 h-4" />
+              Book a Strategy Call <ArrowRight className="w-4 h-4" />
             </MagneticButton>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            {WHAT_WE_DO_STEPS.map((st, idx) => {
+          <div className="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-3 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-2.5">
+            {DELIVERY_WORKFLOW_STEPS.map((st, idx) => {
               const isSel = activeStep === idx;
-              const popDelay = methodInView ? `${idx * 105}ms` : '0ms';
+              const popDelay = methodInView ? `${idx * 95}ms` : '0ms';
 
               return (
                 <article
@@ -5105,14 +5181,14 @@ function GrowthShowcaseSection({ darkMode, onOpenBooking }) {
                       ? `opacity 460ms cubic-bezier(0.22, 1, 0.36, 1) ${popDelay}, transform 620ms cubic-bezier(0.22, 1.18, 0.36, 1) ${popDelay}, border-color 260ms ease, box-shadow 300ms ease`
                       : 'opacity 220ms ease, transform 240ms ease',
                   }}
-                  className={`meth-card group overflow-hidden rounded-[20px] border p-4 sm:p-5 flex flex-col justify-between min-h-[214px] cursor-pointer backdrop-blur-md hover:-translate-y-1 will-change-transform ${
+                  className={`meth-card group shrink-0 snap-center w-[84vw] max-w-[300px] sm:w-auto sm:max-w-none overflow-hidden rounded-[18px] border p-3.5 flex flex-col justify-between min-h-[168px] cursor-pointer backdrop-blur-md hover:-translate-y-0.5 will-change-transform ${
                     darkMode
                       ? isSel
-                        ? 'bg-[#0C152E]/95 border-[#C6A86B]/70 shadow-[0_26px_58px_-24px_rgba(0,0,0,0.9)] text-[#F5F3EE]'
+                        ? 'bg-[#0C152E]/95 border-[#C6A86B]/70 shadow-[0_22px_50px_-24px_rgba(0,0,0,0.9)] text-[#F5F3EE]'
                         : 'bg-[#091124]/90 border-white/12 hover:border-[#C6A86B]/50 text-[#F5F3EE]'
                       : isSel
-                        ? 'bg-[#FFFFFF] border-[#1D349A]/40 shadow-[0_24px_52px_-24px_rgba(11,18,38,0.22)] text-[#0B1226]'
-                        : 'bg-[#FFFFFF]/92 border-[#0B1226]/10 hover:border-[#C6A86B]/75 shadow-[0_14px_34px_-22px_rgba(11,18,38,0.16)] text-[#0B1226]'
+                        ? 'bg-[#FFFFFF] border-[#1D349A]/40 shadow-[0_20px_44px_-24px_rgba(11,18,38,0.22)] text-[#0B1226]'
+                        : 'bg-[#FFFFFF]/92 border-[#0B1226]/10 hover:border-[#C6A86B]/75 shadow-[0_12px_28px_-20px_rgba(11,18,38,0.16)] text-[#0B1226]'
                   }`}
                 >
                   <span
@@ -5122,10 +5198,10 @@ function GrowthShowcaseSection({ darkMode, onOpenBooking }) {
                     }`}
                   />
 
-                  <div className="relative z-10 space-y-3">
-                    <div className="flex items-center justify-between gap-2.5">
+                  <div className="relative z-10 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
                       <div
-                        className={`w-10 h-10 shrink-0 rounded-xl border flex items-center justify-center transition-all duration-300 group-hover:scale-105 ${
+                        className={`w-8 h-8 shrink-0 rounded-lg border flex items-center justify-center transition-all duration-300 group-hover:scale-105 ${
                           darkMode
                             ? 'bg-[#101C3B] border-[#C6A86B]/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
                             : 'bg-[#F3F6FB] border-[#1D349A]/14 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]'
@@ -5134,41 +5210,33 @@ function GrowthShowcaseSection({ darkMode, onOpenBooking }) {
                         <MethodologyIcon num={st.num} darkMode={darkMode} />
                       </div>
 
-                      <MethodologyMiniAnim
-                        num={st.num}
-                        darkMode={darkMode}
-                        active={methodInView}
-                      />
+                      <MethodologyMiniAnim num={st.num} darkMode={darkMode} active={methodInView} />
                     </div>
 
-                    <div className="space-y-1.5">
+                    <div className="space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-1.5 font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] text-[var(--accent)] min-w-0 truncate">
+                        <div className="flex items-center gap-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--accent)] min-w-0 truncate">
                           <span>{st.num}</span>
-                          <span className="w-2.5 h-px bg-[#C6A86B]/70 shrink-0" />
+                          <span className="w-2 h-px bg-[#C6A86B]/70 shrink-0" />
                           <span className="truncate">{st.tag}</span>
                         </div>
-                        <span className="font-mono text-[8.5px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)] shrink-0">
+                        <span className="font-mono text-[8px] font-semibold uppercase tracking-[0.1em] text-[var(--muted)] shrink-0">
                           {st.timeline}
                         </span>
                       </div>
 
-                      <h3 className="font-display font-bold text-[17.5px] leading-snug text-[var(--ink)]">
+                      <h3 className="font-display font-bold text-[15px] leading-snug text-[var(--ink)]">
                         {st.label}
                       </h3>
 
-                      <p className="text-[13px] text-[var(--muted)] leading-[1.55]">
+                      <p className="text-[11.5px] text-[var(--muted)] leading-[1.45]">
                         {st.desc}
                       </p>
                     </div>
                   </div>
 
-                  <div className="relative z-10 pt-3 mt-3 border-t border-[var(--border)] flex items-center justify-between gap-2">
-                    <span
-                      className={`font-mono text-[10.5px] font-bold truncate ${
-                        darkMode ? 'text-[#C6A86B]' : 'text-[#1D349A]'
-                      }`}
-                    >
+                  <div className="relative z-10 pt-2 mt-2 border-t border-[var(--border)] flex items-center justify-between gap-2">
+                    <span className={`font-mono text-[10px] font-bold truncate ${darkMode ? 'text-[#C6A86B]' : 'text-[#1D349A]'}`}>
                       {st.outcome}
                     </span>
 
@@ -5179,10 +5247,10 @@ function GrowthShowcaseSection({ darkMode, onOpenBooking }) {
                         setActiveStep(idx);
                         onOpenBooking(st.goal);
                       }}
-                      className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--ink)] hover:text-[var(--accent)] cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1 font-mono text-[9.5px] font-bold uppercase tracking-[0.12em] text-[var(--ink)] hover:text-[var(--accent)] cursor-pointer shrink-0"
                     >
-                      <span>Configure</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#C6A86B] transition-transform duration-200 group-hover:translate-x-1" />
+                      <span>Get a Quote</span>
+                      <ArrowRight className="w-3 h-3 text-[#C6A86B] transition-transform duration-200 group-hover:translate-x-1" />
                     </button>
                   </div>
                 </article>
@@ -5216,58 +5284,34 @@ function GrowthShowcaseSection({ darkMode, onOpenBooking }) {
               <div className="space-y-3.5">
                 <SectionEyebrow label="Private Portfolio Vault" light={darkMode} />
 
-                <h2
-                  className={`font-display font-bold text-3xl sm:text-4xl leading-[1.06] tracking-[-0.025em] ${
-                    darkMode ? 'text-white' : 'text-[#0B1226]'
-                  }`}
-                >
-                  Case Studies &amp;{' '}
-                  <span
-                    className={`font-serif-lux italic font-medium ${
-                      darkMode ? 'text-[#C6A86B]' : 'text-[#1D349A]'
-                    }`}
-                  >
-                    Growth Architecture
+                <h2 className={`font-display font-bold text-3xl sm:text-4xl leading-[1.06] tracking-[-0.025em] ${darkMode ? 'text-white' : 'text-[#0B1226]'}`}>
+                  Selected Work &amp;{' '}
+                  <span className={`font-serif-lux font-bold ${darkMode ? 'text-[#C6A86B]' : 'text-[#1D349A]'}`}>
+                    Live Deliverables
                   </span>
                 </h2>
 
-                <ul
-                  className={`space-y-1.5 text-xs sm:text-[13px] pt-1 ${
-                    darkMode ? 'text-[#B8C4DF]' : 'text-[#4E596E]'
-                  }`}
-                >
+                <ul className={`space-y-1.5 text-xs sm:text-[13px] pt-1 ${darkMode ? 'text-[#B8C4DF]' : 'text-[#4E596E]'}`}>
                   {[
-                    'Full-funnel web, brand & performance builds',
-                    'End-to-end workflow, WhatsApp & CRM automation',
-                    'Real-time executive dashboards & live KPI monitoring',
-                    'Inbuilt AI copilots, smart search & product assistants',
-                    'Custom AI-based & agentic web and mobile applications',
-                    'Server-side GA4, CAPI & CRM attribution',
-                    'Precision responsive architecture across viewports',
-                    'High-intent paid acquisition & bespoke identity systems',
+                    'High-speed React & Next.js websites and stores',
+                    'End-to-end WhatsApp, email & CRM automation',
+                    'Real-time KPI dashboards & executive monitoring',
+                    'Inbuilt AI assistants, smart search & chatbots',
+                    'Custom AI-powered web and mobile applications',
+                    'Server-side GA4, Meta CAPI & attribution setup',
+                    'Mobile-first UX tested across all viewports',
+                    'High-intent paid ads & complete brand kits',
                   ].map((line) => (
                     <li key={line} className="flex items-start gap-2.5">
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 ${
-                          darkMode ? 'bg-[#C6A86B]' : 'bg-[#1D349A]'
-                        }`}
-                      />
+                      <span className={`w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 ${darkMode ? 'bg-[#C6A86B]' : 'bg-[#1D349A]'}`} />
                       <span>{line}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div
-                className={`flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t ${
-                  darkMode ? 'border-white/10' : 'border-[#0B1226]/12'
-                }`}
-              >
-                <span
-                  className={`font-mono text-[10px] uppercase tracking-wider ${
-                    darkMode ? 'text-white/55' : 'text-[#4E596E]'
-                  }`}
-                >
+              <div className={`flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t ${darkMode ? 'border-white/10' : 'border-[#0B1226]/12'}`}>
+                <span className={`font-mono text-[10px] uppercase tracking-wider ${darkMode ? 'text-white/55' : 'text-[#4E596E]'}`}>
                   Click any card to flip
                 </span>
                 <MagneticButton
@@ -5278,12 +5322,12 @@ function GrowthShowcaseSection({ darkMode, onOpenBooking }) {
                       : 'bg-[#0B1226] text-[#F5F3EE] hover:bg-[#1D349A]'
                   }`}
                 >
-                  Request Private Deck <ArrowRight className="w-3.5 h-3.5" />
+                  Book a Strategy Call <ArrowRight className="w-3.5 h-3.5" />
                 </MagneticButton>
               </div>
             </div>
 
-            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-12 gap-3 auto-rows-[136px] lg:auto-rows-[148px] xl:auto-rows-[160px]">
+            <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-12 gap-2.5 sm:gap-3 auto-rows-[122px] sm:auto-rows-[136px] lg:auto-rows-[148px] xl:auto-rows-[160px]">
               {mosaicCards.map((cs) => {
                 const isFlipped = Boolean(flippedCards[cs.id]);
                 const toggleFlip = () =>
@@ -5310,7 +5354,7 @@ function GrowthShowcaseSection({ darkMode, onOpenBooking }) {
                         : cs.from,
                       transition: `opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) ${mosaicVisible ? cs.delay : '0ms'}, transform 660ms cubic-bezier(0.22, 1, 0.36, 1) ${mosaicVisible ? cs.delay : '0ms'}`,
                     }}
-                    className={`${cs.boxCls} group relative h-full min-h-0 cursor-pointer outline-none will-change-transform`}
+                    className={`${cs.boxCls} mobile-collage-card group relative h-full min-h-0 cursor-pointer outline-none will-change-transform`}
                   >
                     <div
                       className="relative w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -5327,12 +5371,7 @@ function GrowthShowcaseSection({ darkMode, onOpenBooking }) {
                             : 'border-[#0B1226]/12 group-hover:border-[#1D349A]/45 shadow-[0_12px_28px_-16px_rgba(11,18,38,0.18)]'
                         }`}
                       >
-                        <CaseStudyPlate
-                          id={cs.id}
-                          metric={cs.metric}
-                          category={cs.category}
-                          darkMode={darkMode}
-                        />
+                        <CaseStudyPlate id={cs.id} metric={cs.metric} category={cs.category} darkMode={darkMode} />
 
                         <div
                           className={`absolute inset-x-2 bottom-2 z-20 rounded-xl px-3 py-1.5 backdrop-blur-md border flex items-center justify-between gap-2 transition-colors ${
@@ -5342,26 +5381,14 @@ function GrowthShowcaseSection({ darkMode, onOpenBooking }) {
                           }`}
                         >
                           <div className="min-w-0">
-                            <div
-                              className={`font-mono text-[8.5px] font-bold uppercase tracking-[0.13em] truncate ${
-                                darkMode ? 'text-[#C6A86B]' : 'text-[#1D349A]'
-                              }`}
-                            >
+                            <div className={`font-mono text-[8.5px] font-bold uppercase tracking-[0.13em] truncate ${darkMode ? 'text-[#C6A86B]' : 'text-[#1D349A]'}`}>
                               {cs.category}
                             </div>
-                            <h3
-                              className={`font-display font-bold text-xs sm:text-[13.5px] truncate leading-tight ${
-                                darkMode ? 'text-white' : 'text-[#0B1226]'
-                              }`}
-                            >
+                            <h3 className={`font-display font-bold text-xs sm:text-[13.5px] truncate leading-tight ${darkMode ? 'text-white' : 'text-[#0B1226]'}`}>
                               {cs.title}
                             </h3>
                           </div>
-                          <span
-                            className={`shrink-0 font-mono text-[9.5px] font-bold ${
-                              darkMode ? 'text-[#C6A86B]' : 'text-[#1D349A]'
-                            }`}
-                          >
+                          <span className={`shrink-0 font-mono text-[9.5px] font-bold ${darkMode ? 'text-[#C6A86B]' : 'text-[#1D349A]'}`}>
                             Flip ↻
                           </span>
                         </div>
@@ -5376,36 +5403,16 @@ function GrowthShowcaseSection({ darkMode, onOpenBooking }) {
                         }`}
                       >
                         <div className="space-y-1 min-w-0">
-                          <div
-                            className={`flex items-center justify-between gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.14em] ${
-                              darkMode ? 'text-[#C6A86B]' : 'text-[#1D349A]'
-                            }`}
-                          >
+                          <div className={`flex items-center justify-between gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.14em] ${darkMode ? 'text-[#C6A86B]' : 'text-[#1D349A]'}`}>
                             <span className="truncate">{cs.category}</span>
                             <span className="shrink-0">Return ↻</span>
                           </div>
-                          <h3 className="font-display font-bold text-xs sm:text-sm truncate">
-                            {cs.title}
-                          </h3>
-                          <p
-                            className={`text-[11px] leading-snug ${
-                              darkMode ? 'text-[#B8C4DF]' : 'text-[#4E596E]'
-                            }`}
-                          >
-                            {cs.summary}
-                          </p>
+                          <h3 className="font-display font-bold text-xs sm:text-sm truncate">{cs.title}</h3>
+                          <p className={`text-[11px] leading-snug ${darkMode ? 'text-[#B8C4DF]' : 'text-[#4E596E]'}`}>{cs.summary}</p>
                         </div>
 
-                        <div
-                          className={`flex items-center justify-between gap-2 pt-2 border-t ${
-                            darkMode ? 'border-white/10' : 'border-[#0B1226]/10'
-                          }`}
-                        >
-                          <span
-                            className={`font-mono text-[10px] font-bold truncate ${
-                              darkMode ? 'text-[#C6A86B]' : 'text-[#1D349A]'
-                            }`}
-                          >
+                        <div className={`flex items-center justify-between gap-2 pt-2 border-t ${darkMode ? 'border-white/10' : 'border-[#0B1226]/10'}`}>
+                          <span className={`font-mono text-[10px] font-bold truncate ${darkMode ? 'text-[#C6A86B]' : 'text-[#1D349A]'}`}>
                             {cs.metric}
                           </span>
                           <button
@@ -5420,7 +5427,7 @@ function GrowthShowcaseSection({ darkMode, onOpenBooking }) {
                                 : 'bg-[#0B1226] text-[#F5F3EE] hover:bg-[#1D349A]'
                             }`}
                           >
-                            Inquire <ArrowRight className="w-2.5 h-2.5" />
+                            Get a Quote <ArrowRight className="w-2.5 h-2.5" />
                           </button>
                         </div>
                       </div>
@@ -5448,6 +5455,7 @@ function TestimonialsCollageSection({ darkMode, reduced }) {
   const total = CLIENT_SPOTLIGHTS.length;
   const activeCard = CLIENT_SPOTLIGHTS[activeIdx];
   const activeClient = TRUST_COMPANIES.find((c) => c.id === activeCard.clientId);
+  const videoSrc = activeCard.videoUrl || CLIENT_VIDEO_SRC;
 
   const cleanQuote = activeCard.summary.replace(/^[“"]|[”"]$/g, '').trim();
   const splitPoint = cleanQuote.indexOf('. ');
@@ -5468,14 +5476,14 @@ function TestimonialsCollageSection({ darkMode, reduced }) {
   const goNext = () => setActiveIdx((i) => (i + 1) % total);
 
   return (
-    <section id="clients" className="scroll-mt-24 py-10 lg:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5">
-        <div className="space-y-1.5 max-w-2xl">
+    <section id="clients" className="scroll-mt-24 py-6 lg:py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 mb-3.5">
+        <div className="space-y-1 max-w-2xl">
           <SectionEyebrow label="Client Testimonials" />
-          <h2 className="font-display font-bold text-3xl sm:text-5xl tracking-[-0.025em] leading-[1.06] text-[var(--ink)]">
+          <h2 className="font-display font-bold text-2xl sm:text-3xl xl:text-[38px] tracking-[-0.03em] leading-[1.06] text-[var(--ink)]">
             Real Stories.{' '}
-            <span className="font-serif-lux italic font-medium text-[var(--accent)]">
-              Verified Partnerships.
+            <span className="font-serif-lux font-bold text-[var(--accent)]">
+              Verified Results.
             </span>
           </h2>
         </div>
@@ -5484,26 +5492,26 @@ function TestimonialsCollageSection({ darkMode, reduced }) {
           {['Trustpilot 4.8/5', 'Google 4.9/5', '99.8% Client Retention'].map((badge) => (
             <span
               key={badge}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--ink)] text-[11.5px] font-semibold"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--ink)] text-[11px] font-semibold"
             >
-              <Star className="w-3.5 h-3.5 fill-current text-[#C6A86B]" />
+              <Star className="w-3 h-3 fill-current text-[#C6A86B]" />
               {badge}
             </span>
           ))}
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-        <div className="lg:col-span-4 flex flex-col items-center lg:items-start justify-center">
-          <div className="relative w-full max-w-[255px] lg:max-w-[265px] aspect-[9/16] max-h-[465px] rounded-[26px] overflow-hidden shadow-[0_28px_70px_-24px_rgba(5,8,17,0.45)] border border-[#C6A86B]/35 bg-[#060B18]">
-            <div className="pointer-events-none absolute top-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#060B18]/75 border border-[#C6A86B]/40 backdrop-blur-md font-mono text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#F5F3EE]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch">
+        <div className="lg:col-span-4 flex flex-col items-center justify-center">
+          <div className="relative w-full max-w-[205px] sm:max-w-[225px] lg:max-w-[235px] aspect-[9/16] max-h-[340px] sm:max-h-[405px] rounded-[24px] overflow-hidden shadow-[0_28px_70px_-24px_rgba(5,8,17,0.45)] border border-[#C6A86B]/35 bg-[#060B18]">
+            <div className="pointer-events-none absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#060B18]/75 border border-[#C6A86B]/40 backdrop-blur-md font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#F5F3EE]">
               <span className={`w-1.5 h-1.5 rounded-full ${videoPlaying ? 'bg-emerald-400 animate-pulse' : 'bg-[#C6A86B]'}`} />
               {videoPlaying ? 'Now Playing' : 'Client Film'}
             </div>
 
             {!videoError ? (
               <video
-                src={`${CLIENT_VIDEO_SRC}#t=0.001`}
+                src={`${videoSrc}#t=0.001`}
                 controls
                 playsInline
                 preload="metadata"
@@ -5527,13 +5535,13 @@ function TestimonialsCollageSection({ darkMode, reduced }) {
         </div>
 
         <div
-          className="lg:col-span-8 flex flex-col justify-between gap-4"
+          className="lg:col-span-8 flex flex-col justify-between gap-3.5"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
           onFocus={() => setIsPaused(true)}
           onBlur={() => setIsPaused(false)}
         >
-          <article className="lux-card relative flex-1 min-h-[300px] rounded-[26px] p-5 sm:p-7 overflow-hidden flex flex-col justify-between">
+          <article className="lux-card relative flex-1 min-h-[235px] sm:min-h-[260px] rounded-[24px] p-4 sm:p-6 overflow-hidden flex flex-col justify-between">
             <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[2.5px] bg-[var(--border)] overflow-hidden">
               {!reduced && (
                 <div
@@ -5545,41 +5553,35 @@ function TestimonialsCollageSection({ darkMode, reduced }) {
               )}
             </div>
 
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full opacity-15 blur-3xl"
-              style={{ background: darkMode ? '#C6A86B' : '#1D349A' }}
-            />
+            <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full opacity-15 blur-3xl" style={{ background: darkMode ? '#C6A86B' : '#1D349A' }} />
 
-            <span
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute top-10 right-7 font-serif-lux text-[140px] sm:text-[165px] leading-none text-[#C6A86B]/12"
-            >
+            <span aria-hidden="true" className="pointer-events-none select-none absolute top-8 right-6 font-serif-lux text-[120px] leading-none text-[#C6A86B]/12">
               &ldquo;
             </span>
 
-            <div key={activeCard.clientId} className="relative z-10 flex-1 flex flex-col justify-between gap-5">
+            <div key={activeCard.clientId} className="relative z-10 flex-1 flex flex-col justify-between gap-4">
               <div className="testi-reveal flex flex-wrap items-center justify-between gap-3" style={{ animationDelay: '0ms' }}>
                 <div className="flex items-center gap-3">
                   {activeClient && (
-                    <div className="w-36 sm:w-40 h-11 rounded-xl bg-white border border-[#0B1226]/10 px-3 py-1 flex items-center justify-center shadow-xs">
+                    <div className="w-32 sm:w-36 h-10 rounded-xl bg-white border border-[#0B1226]/10 px-3 py-1 flex items-center justify-center shadow-xs">
                       <CompanyBrandSvg id={activeClient.id} name={activeClient.name} uid={`hero-sp-${activeIdx}`} />
                     </div>
                   )}
-                  <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface)] border border-[var(--border)] font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#C6A86B]" />
+                  <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface)] border border-[var(--border)] font-mono text-[9.5px] font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
+                    <CheckCircle2 className="w-3 h-3 text-[#C6A86B]" />
                     {activeCard.scope}
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2 font-mono text-[10.5px] font-bold tracking-[0.14em] text-[var(--muted)]">
+                <div className="flex items-center gap-2 font-mono text-[10px] font-bold tracking-[0.14em] text-[var(--muted)]">
+                  <span>{paused ? 'READING PAUSED' : 'SPOTLIGHT'}</span>
                   <span className="text-[#C6A86B]">0{activeIdx + 1} / 0{total}</span>
                 </div>
               </div>
 
-              <div className="space-y-3 my-auto py-1 max-w-2xl">
+              <div className="space-y-2.5 my-auto py-1 max-w-2xl">
                 <blockquote
-                  className="testi-reveal font-serif-lux font-semibold text-[24px] sm:text-[29px] lg:text-[31px] leading-[1.25] tracking-[-0.01em] text-[var(--ink)]"
+                  className="testi-reveal font-serif-lux font-bold text-[19px] sm:text-[23px] lg:text-[25px] leading-[1.28] tracking-[-0.02em] text-[var(--ink)]"
                   style={{ animationDelay: '90ms' }}
                 >
                   &ldquo;{leadSentence}&rdquo;
@@ -5587,7 +5589,7 @@ function TestimonialsCollageSection({ darkMode, reduced }) {
 
                 {supportingStory && (
                   <p
-                    className="testi-reveal text-[15px] sm:text-[16px] leading-[1.7] text-[var(--muted)] border-l-2 border-[#C6A86B]/55 pl-4"
+                    className="testi-reveal text-[13.5px] sm:text-[14.5px] leading-[1.6] text-[var(--muted)] border-l-2 border-[#C6A86B]/55 pl-3.5"
                     style={{ animationDelay: '180ms' }}
                   >
                     {supportingStory}
@@ -5596,11 +5598,11 @@ function TestimonialsCollageSection({ darkMode, reduced }) {
               </div>
 
               <div
-                className="testi-reveal pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-4"
+                className="testi-reveal pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-4"
                 style={{ animationDelay: '250ms' }}
               >
-                <div className="flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-full bg-[#0B1226] border border-[#C6A86B]/45 text-[#C6A86B] font-display font-bold text-sm flex items-center justify-center shrink-0">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-[#0B1226] border border-[#C6A86B]/45 text-[#C6A86B] font-display font-bold text-xs flex items-center justify-center shrink-0">
                     {activeCard.name
                       .replace(/^Mr\.\s*|^Ms\.\s*|^Mrs\.\s*/i, '')
                       .split(' ')
@@ -5609,10 +5611,10 @@ function TestimonialsCollageSection({ darkMode, reduced }) {
                       .join('')}
                   </div>
                   <div>
-                    <div className="font-display font-bold text-[15.5px] text-[var(--ink)] leading-snug">
+                    <div className="font-display font-bold text-[14.5px] text-[var(--ink)] leading-snug">
                       {activeCard.name}
                     </div>
-                    <div className="text-[12.5px] text-[var(--muted)]">
+                    <div className="text-[12px] text-[var(--muted)]">
                       {activeCard.role}
                       {activeClient ? ` · ${activeClient.name}` : ''}
                     </div>
@@ -5624,7 +5626,7 @@ function TestimonialsCollageSection({ darkMode, reduced }) {
                     type="button"
                     onClick={goPrev}
                     aria-label="Previous client story"
-                    className="w-9 h-9 rounded-full bg-[var(--bg)] border border-[var(--border)] hover:border-[#C6A86B] text-[var(--ink)] flex items-center justify-center cursor-pointer transition active:scale-95"
+                    className="w-8 h-8 rounded-full bg-[var(--bg)] border border-[var(--border)] hover:border-[#C6A86B] text-[var(--ink)] flex items-center justify-center cursor-pointer transition active:scale-95"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -5632,7 +5634,7 @@ function TestimonialsCollageSection({ darkMode, reduced }) {
                     type="button"
                     onClick={goNext}
                     aria-label="Next client story"
-                    className="w-9 h-9 rounded-full bg-[var(--bg)] border border-[var(--border)] hover:border-[#C6A86B] text-[var(--ink)] flex items-center justify-center cursor-pointer transition active:scale-95"
+                    className="w-8 h-8 rounded-full bg-[var(--bg)] border border-[var(--border)] hover:border-[#C6A86B] text-[var(--ink)] flex items-center justify-center cursor-pointer transition active:scale-95"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -5641,7 +5643,7 @@ function TestimonialsCollageSection({ darkMode, reduced }) {
             </div>
           </article>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {CLIENT_SPOTLIGHTS.map((item, idx) => {
               const client = TRUST_COMPANIES.find((c) => c.id === item.clientId);
               const isAct = activeIdx === idx;
@@ -5663,16 +5665,16 @@ function TestimonialsCollageSection({ darkMode, reduced }) {
                       isAct ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-75'
                     }`}
                   />
-                  <div className="flex items-center justify-between gap-1 mb-1">
-                    <span className={`font-mono text-[9.5px] font-bold ${isAct ? 'text-[#C6A86B]' : 'text-[var(--muted)]'}`}>
+                  <div className="flex items-center justify-between gap-1 mb-0.5">
+                    <span className={`font-mono text-[9px] font-bold ${isAct ? 'text-[#C6A86B]' : 'text-[var(--muted)]'}`}>
                       0{idx + 1}
                     </span>
                     <span className={`w-1.5 h-1.5 rounded-full transition-colors ${isAct ? 'bg-[#C6A86B]' : 'bg-[var(--border)]'}`} />
                   </div>
-                  <div className="font-display font-bold text-[12.5px] text-[var(--ink)] truncate">
+                  <div className="font-display font-bold text-[12px] text-[var(--ink)] truncate">
                     {client?.name || item.name}
                   </div>
-                  <div className="text-[10.5px] text-[var(--muted)] truncate mt-0.5">
+                  <div className="text-[10px] text-[var(--muted)] truncate mt-0.5">
                     {item.scope}
                   </div>
                 </button>
@@ -6192,7 +6194,68 @@ function AkkurateApp() {
   const holdStartRef = useRef(0);
 
   const [chatOpen, setChatOpen] = useState(false);
-  const [chatMsgs, setChatMsgs] = useState([{ from: 'bot', text: 'Welcome to Akkurate. Select a topic below to begin.' }]);
+  const [chatInput, setChatInput] = useState('');
+  const [chatSelectedTopics, setChatSelectedTopics] = useState([]);
+  const [chatMsgs, setChatMsgs] = useState([
+    {
+      from: 'bot',
+      text: 'Hi! Select a service below or type your requirement — we will send it straight to our WhatsApp team.',
+    },
+  ]);
+  const chatEndRef = useRef(null);
+
+  useEffect(() => {
+    if (chatOpen) {
+      chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [chatMsgs, chatOpen]);
+
+  const buildWhatsAppUrl = (extraText = '') => {
+    const topicsLine = chatSelectedTopics.length
+      ? `Services: ${chatSelectedTopics.join(', ')}`
+      : 'Services: General Inquiry';
+    const userNotes = chatMsgs
+      .filter((m) => m.from === 'user' && !chatSelectedTopics.includes(m.text))
+      .map((m) => m.text);
+    if (extraText.trim()) userNotes.push(extraText.trim());
+    const detailsLine = userNotes.length ? `\nDetails: ${userNotes.join(' | ')}` : '';
+    const fullMessage = `Hi Akkurate Digital Solutions,\n${topicsLine}${detailsLine}`;
+    return `${WHATSAPP_HREF}?text=${encodeURIComponent(fullMessage)}`;
+  };
+
+  const handleChatTopicClick = (label) => {
+    const alreadyPicked = chatSelectedTopics.includes(label);
+    const nextTopics = alreadyPicked
+      ? chatSelectedTopics.filter((t) => t !== label)
+      : [...chatSelectedTopics, label];
+    setChatSelectedTopics(nextTopics);
+
+    if (!alreadyPicked) {
+      setChatMsgs((prev) => [
+        ...prev,
+        { from: 'user', text: label },
+        {
+          from: 'bot',
+          text: `Added "${label}". Type any extra details below or tap "Send on WhatsApp" to connect directly with our team.`,
+        },
+      ]);
+    }
+  };
+
+  const handleChatSubmit = (e) => {
+    e.preventDefault();
+    const trimmed = chatInput.trim();
+    if (!trimmed) return;
+    setChatMsgs((prev) => [
+      ...prev,
+      { from: 'user', text: trimmed },
+      {
+        from: 'bot',
+        text: 'Got it! Tap "Send on WhatsApp" below to deliver your message directly to our team.',
+      },
+    ]);
+    setChatInput('');
+  };
   const [bookingOpen, setBookingOpen] = useState(false);
   const [bookingStep, setBookingStep] = useState(1);
   const [bookingSent, setBookingSent] = useState(false);
@@ -6233,27 +6296,53 @@ function AkkurateApp() {
     return () => io.disconnect();
   }, []);
 
+  const themeTransitionRef = useRef(false);
+
   const toggleTheme = (e) => {
+    if (themeTransitionRef.current) return;
     const r = e.currentTarget.getBoundingClientRect();
     const cx = r.left + r.width / 2;
     const cy = r.top + r.height / 2;
-    const maxR = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy));
+    const maxR = Math.hypot(
+      Math.max(cx, window.innerWidth - cx),
+      Math.max(cy, window.innerHeight - cy)
+    );
     const nextDark = !darkMode;
 
     if (typeof document !== 'undefined' && document.startViewTransition && !prefersReducedMotion) {
-      const tr = document.startViewTransition(() => setDarkMode(nextDark));
-      tr.ready?.then(() => {
-        document.documentElement.animate(
-          { clipPath: [`circle(0px at ${cx}px ${cy}px)`, `circle(${maxR}px at ${cx}px ${cy}px)`] },
-          { duration: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
-        );
-      }).catch(() => {});
+      themeTransitionRef.current = true;
+      document.documentElement.classList.add('theme-transitioning');
+
+      const tr = document.startViewTransition(() => {
+        flushSync(() => {
+          setDarkMode(nextDark);
+        });
+      });
+
+      tr.ready
+        .then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${cx}px ${cy}px)`,
+                `circle(${maxR}px at ${cx}px ${cy}px)`,
+              ],
+            },
+            {
+              duration: 1500,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              pseudoElement: '::view-transition-new(root)',
+            }
+          );
+        })
+        .catch(() => {});
+
+      tr.finished.finally(() => {
+        document.documentElement.classList.remove('theme-transitioning');
+        themeTransitionRef.current = false;
+      });
     } else {
-      setThemeRipple({ x: cx, y: cy, r: maxR, color: nextDark ? '#050811' : '#F6F4EE' });
-      setTimeout(() => {
-        setDarkMode(nextDark);
-        setTimeout(() => setThemeRipple(null), 120);
-      }, 280);
+      setDarkMode(nextDark);
     }
   };
 
@@ -6342,15 +6431,31 @@ function AkkurateApp() {
     <div style={themeVars} className="relative min-h-screen w-full overflow-x-clip bg-[var(--bg)] text-[var(--ink)] transition-colors duration-500 antialiased selection:bg-[#1D349A] selection:text-white">
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@600;700;800&family=Noto+Sans+Tamil:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Tamil:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       />
       <style>{`
         html { scroll-behavior: smooth; }
-        body { font-family: 'Inter', system-ui, sans-serif; margin: 0; }
-        .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
-        .font-serif-lux { font-family: 'Cormorant Garamond', Georgia, serif; }
-        .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-        .font-nav { font-family: 'Montserrat', system-ui, sans-serif; }
+        body {
+          font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+          margin: 0;
+          -webkit-font-smoothing: antialiased;
+        }
+        .font-display {
+          font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+          letter-spacing: -0.03em;
+        }
+        .font-serif-lux {
+          font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+          font-style: normal !important;
+          font-weight: 700 !important;
+          letter-spacing: -0.03em;
+        }
+        .font-nav {
+          font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+        }
+        .font-mono {
+          font-family: 'JetBrains Mono', ui-monospace, monospace;
+        }
 
         /* Restrained scroll copy transitions: fade in on entry, fade out on exit. */
         .scroll-copy-reveal {
@@ -6744,7 +6849,22 @@ function AkkurateApp() {
         .wm-stream-loop { animation: wmStreamLoop 16s linear infinite; }
         .wm-hero-sweep { animation: wmHeroSweep 11s ease-in-out infinite; }
 
-        ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+          animation: none;
+          mix-blend-mode: normal;
+        }
+        ::view-transition-old(root) {
+          z-index: 1;
+        }
+        ::view-transition-new(root) {
+          z-index: 9999;
+        }
+        .theme-transitioning *,
+        .theme-transitioning *::before,
+        .theme-transitioning *::after {
+          transition: none !important;
+        }
         @media (prefers-reduced-motion: reduce) {
           .nav-logo-spin, .marquee-l, .marquee-r, .particle-spark,
           .ch3-scan-y, .ch3-lens-drift, .ch3-type, .ch3-caret,
@@ -6761,6 +6881,21 @@ function AkkurateApp() {
           .vault-heart-up, .vault-pen-trace, .vault-sweep, .vault-dash, .vault-float,
           .testi-reveal, .testi-progress-bar,
           .wm-spin-cw, .wm-spin-ccw, .wm-stream-loop, .wm-hero-sweep { animation: none !important; }
+        }
+
+        /* MOBILE-ONLY COMPACTNESS & SMOOTH TRANSITIONS (Desktop Untouched) */
+        @media (max-width: 767px) {
+          section[id] {
+            scroll-margin-top: 72px;
+          }
+          /* Prevent wide horizontal fly-ins from clipping on narrow screens */
+          .mobile-collage-card {
+            transform-origin: center center;
+          }
+          /* Keep 3D flip crisp on touch devices */
+          .mobile-collage-card > div {
+            transition-duration: 520ms !important;
+          }
         }
       `}</style>
 
@@ -6794,7 +6929,7 @@ function AkkurateApp() {
           className="nav-top-canopy pointer-events-none absolute top-0 inset-x-0 h-[84px]"
         />
 
-        <div className="pointer-events-auto relative z-10 max-w-7xl mx-auto h-[62px] px-4 sm:px-6 lg:px-7 rounded-full liquid-glass grid grid-cols-[1fr_auto] lg:grid-cols-[240px_1fr_240px] items-center gap-3 overflow-hidden">
+        <div className="pointer-events-auto relative z-10 max-w-7xl mx-auto h-[54px] sm:h-[62px] px-4 sm:px-6 lg:px-7 rounded-full liquid-glass grid grid-cols-[1fr_auto] lg:grid-cols-[240px_1fr_240px] items-center gap-3 overflow-hidden">
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-8 top-0 h-1/2 rounded-b-full bg-gradient-to-b from-white/25 to-transparent" />
 
           {/* Left Slot: Centered Logo + Name with 7-Second Spin */}
@@ -7111,7 +7246,7 @@ function AkkurateApp() {
 
       <footer className="bg-[var(--card)] text-[var(--ink)] border-t border-[var(--border)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 py-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-5 py-5 sm:gap-6 sm:py-7">
             <div className="lg:col-span-3 space-y-3">
               <AkkurateLogo size={28} dark={darkMode} />
               <p className="text-[13px] text-[var(--muted)] leading-[1.6] max-w-xs">
@@ -7188,7 +7323,7 @@ function AkkurateApp() {
             </div>
           </div>
 
-          <div className="border-t border-[var(--border)] py-3.5 pr-16 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-[var(--muted)] font-medium">
+          <div className="border-t border-[var(--border)] py-3.5 pr-0 sm:pr-16 pb-16 sm:pb-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-[var(--muted)] font-medium">
             <span>© 2026 Akkurate Digital Solutions.</span>
             <span>Digital Growth · Development · Brand Systems</span>
           </div>
@@ -7198,36 +7333,109 @@ function AkkurateApp() {
       {/* 15. BOTTOM-RIGHT CONCIERGE CHAT */}
       <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3">
         {chatOpen && (
-          <div className="w-[310px] sm:w-[340px] rounded-3xl bg-[var(--card)] border border-[#C6A86B]/35 shadow-2xl overflow-hidden flex flex-col">
-            <div className="bg-[#0B1226] text-[#F5F3EE] px-5 py-3.5 flex items-center justify-between border-b border-[#C6A86B]/25">
-              <span className="font-display font-bold text-[14px]">Akkurate Concierge</span>
-              <button type="button" onClick={() => setChatOpen(false)} className="cursor-pointer text-[#C6A86B]"><X className="w-4 h-4" /></button>
+          <div className="w-[calc(100vw-2rem)] sm:w-[360px] rounded-3xl bg-[var(--card)] border border-[#C6A86B]/35 shadow-2xl overflow-hidden flex flex-col">
+            {/* Header */}
+            <div className="bg-[#0B1226] text-[#F5F3EE] px-4 py-3 flex items-center justify-between border-b border-[#C6A86B]/25">
+              <div className="flex items-center gap-2.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <div>
+                  <div className="font-display font-bold text-[14px] leading-tight">Akkurate Concierge</div>
+                  <div className="font-mono text-[9.5px] text-[#C6A86B]">WhatsApp · {CONTACT_PHONE}</div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setChatOpen(false)}
+                aria-label="Close chat"
+                className="p-1 rounded-full hover:bg-white/10 cursor-pointer text-[#C6A86B] transition"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
-            <div className="p-4 space-y-2.5 max-h-56 overflow-y-auto bg-[var(--bg)]">
+
+            {/* Messages & App Service Chips */}
+            <div className="p-3.5 space-y-2.5 max-h-64 overflow-y-auto bg-[var(--bg)]">
               {chatMsgs.map((m, i) => (
                 <div key={i} className={`flex ${m.from === 'user' ? 'justify-end' : 'justify-start'}`}>
-                  <div className={`rounded-2xl px-3.5 py-2 text-[13px] ${m.from === 'user' ? 'bg-[#0B1226] text-[#F5F3EE]' : 'bg-[var(--card)] text-[var(--ink)] border border-[var(--border)]'}`}>{m.text}</div>
+                  <div
+                    className={`max-w-[85%] rounded-2xl px-3.5 py-2 text-[12.5px] leading-relaxed ${
+                      m.from === 'user'
+                        ? 'bg-[#0B1226] text-[#F5F3EE]'
+                        : 'bg-[var(--card)] text-[var(--ink)] border border-[var(--border)]'
+                    }`}
+                  >
+                    {m.text}
+                  </div>
                 </div>
               ))}
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {['Growth & SEO', 'Web & Apps', 'Brand Identity'].map((tp) => (
-                  <button
-                    key={tp}
-                    type="button"
-                    onClick={() => setChatMsgs((p) => [...p, { from: 'user', text: tp }, { from: 'bot', text: `Let’s architect your ${tp} roadmap — book a briefing or connect on WhatsApp below.` }])}
-                    className="px-3 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[#C6A86B] text-[11.5px] font-semibold text-[var(--accent)] cursor-pointer transition"
-                  >
-                    {tp}
-                  </button>
-                ))}
+
+              <div className="pt-1 space-y-1.5">
+                <div className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-[var(--muted)]">
+                  Select Services
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {BOOKING_DISCIPLINES.map((item) => {
+                    const isPicked = chatSelectedTopics.includes(item.label);
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => handleChatTopicClick(item.label)}
+                        className={`px-2.5 py-1 rounded-full border text-[11px] font-semibold cursor-pointer transition ${
+                          isPicked
+                            ? 'bg-[#0B1226] text-[#F5F3EE] border-[#C6A86B]'
+                            : 'bg-[var(--card)] border-[var(--border)] hover:border-[#C6A86B] text-[var(--accent)]'
+                        }`}
+                      >
+                        {isPicked ? '✓ ' : '+ '}
+                        {item.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
+              <div ref={chatEndRef} />
             </div>
-            <div className="p-3 border-t border-[var(--border)] bg-[var(--card)] flex gap-2">
-              <button type="button" onClick={() => openBooking()} className="flex-1 py-2 rounded-full bg-[#0B1226] text-[#F5F3EE] border border-[#C6A86B]/35 text-[12px] font-semibold cursor-pointer">Book Briefing</button>
-              <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-full border border-[var(--border)] text-[var(--accent)] text-[12px] font-semibold">WhatsApp</a>
+
+            {/* Message Input */}
+            <form onSubmit={handleChatSubmit} className="px-3 pt-2.5 pb-2 border-t border-[var(--border)] bg-[var(--card)] flex items-center gap-2">
+              <input
+                type="text"
+                value={chatInput}
+                onChange={(e) => setChatInput(e.target.value)}
+                placeholder="Type your message..."
+                className="flex-1 min-w-0 px-3.5 py-2 rounded-full bg-[var(--bg)] border border-[var(--border)] focus:border-[#C6A86B] text-[12.5px] text-[var(--ink)] placeholder:text-[var(--muted)] outline-none"
+              />
+              <button
+                type="submit"
+                aria-label="Add message"
+                className="w-8 h-8 shrink-0 rounded-full bg-[#0B1226] hover:bg-[#1D349A] text-[#C6A86B] flex items-center justify-center cursor-pointer transition"
+              >
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </form>
+
+            {/* Action Footer: Direct WhatsApp Delivery + Strategy Call */}
+            <div className="px-3 pb-3 pt-1 bg-[var(--card)] flex gap-2">
+              <a
+                href={buildWhatsAppUrl(chatInput)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 py-2.5 px-3 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-[#052E16] text-[12px] font-bold text-center transition shadow-sm"
+              >
+                Send on WhatsApp →
+              </a>
+              <button
+                type="button"
+                onClick={() => openBooking(chatSelectedTopics[0] || null)}
+                className="px-3.5 py-2.5 rounded-full bg-[#0B1226] text-[#F5F3EE] border border-[#C6A86B]/35 text-[11.5px] font-semibold cursor-pointer hover:bg-[#1D349A] transition shrink-0"
+              >
+                Book Call
+              </button>
             </div>
           </div>
         )}
+
         <button
           type="button"
           onClick={() => setChatOpen((o) => !o)}
