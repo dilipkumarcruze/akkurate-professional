@@ -1449,9 +1449,10 @@ function HeroBrandStage({
   const showMockups = phase >= 2;
 
   return (
-    <div className="relative w-full h-full flex flex-col items-center justify-center gap-2 sm:gap-2.5 px-1 sm:px-3">
+    <div className="relative w-full h-full flex flex-col items-center justify-center gap-2 px-1 sm:px-3">
+      {/* Hidden on mobile to avoid duplicating Chapter 02 pills above */}
       <div
-        className={`relative z-30 w-full max-w-[356px] rounded-full p-1.5 border shadow-lg backdrop-blur-md overflow-hidden ${
+        className={`hidden lg:block relative z-30 w-full max-w-[356px] rounded-full p-1.5 border shadow-lg backdrop-blur-md overflow-hidden ${
           darkMode ? 'bg-[#0A1022]/90 border-[#C6A86B]/30' : 'bg-[#FCFBF8]/95 border-[#0B1226]/12'
         }`}
       >
@@ -1488,7 +1489,7 @@ function HeroBrandStage({
         )}
       </div>
 
-      <div className="relative w-full max-w-[580px] h-[235px] sm:h-[275px] flex items-center justify-center">
+      <div className="relative w-full max-w-[580px] h-[185px] sm:h-[240px] lg:h-[268px] flex items-center justify-center">
         <svg aria-hidden="true" viewBox="0 0 560 360" className="pointer-events-none absolute inset-0 w-full h-full">
           <g stroke={darkMode ? '#C6A86B' : '#1D349A'} fill="none">
             <circle
@@ -1535,11 +1536,11 @@ function HeroBrandStage({
           </div>
           <div className="flex items-baseline gap-2">
             <span className="font-display font-bold text-2xl leading-none">Aa</span>
-            <span className="font-serif-lux italic text-xl leading-none text-[#C6A86B]">Bb</span>
+            <span className="font-serif-lux text-xl leading-none text-[#C6A86B]">Bb</span>
           </div>
           <div className="space-y-0.5 text-[10px] leading-tight">
-            <div className="font-semibold">Space Grotesk</div>
-            <div className={bodyCls}>Cormorant Serif</div>
+            <div className="font-semibold">Plus Jakarta Sans</div>
+            <div className={bodyCls}>Inter UI</div>
           </div>
           <div className="pt-1.5 border-t border-current/10 flex items-center justify-between font-mono text-[9px] font-bold">
             <span className="inline-flex items-center gap-1.5">
@@ -1598,7 +1599,7 @@ function HeroBrandStage({
             transform: showMockups ? 'scale(0.92)' : 'scale(1)',
             transition: 'transform 600ms cubic-bezier(0.22,1,0.36,1)',
           }}
-          className="relative z-10 w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center"
+          className="relative z-10 w-36 h-36 sm:w-48 sm:h-48 lg:w-52 lg:h-52 flex items-center justify-center"
         >
           {exactLogo.maskUrl ? (
             <>
@@ -1632,13 +1633,13 @@ function HeroBrandStage({
         </div>
 
         {exactLogo.error && (
-          <div className={`absolute bottom-10 px-3 py-1 rounded-full border font-mono text-[10px] ${cardCls}`}>
+          <div className={`absolute bottom-4 px-3 py-1 rounded-full border font-mono text-[10px] ${cardCls}`}>
             Save your logo as <strong>public/logo.jpeg</strong>
           </div>
         )}
       </div>
 
-      <div className={`relative z-30 rounded-2xl backdrop-blur-md border shadow-xl px-4 py-2 flex items-center gap-3.5 ${cardCls}`}>
+      <div className={`relative z-30 rounded-2xl backdrop-blur-md border shadow-xl px-3.5 py-1.5 sm:px-4 sm:py-2 flex items-center gap-3 sm:gap-3.5 ${cardCls}`}>
         <ParticleBurst burstKey={swatchBurst} color={activeSwatch.hex} />
         <span className={`hidden sm:inline font-mono text-[9.5px] font-bold uppercase tracking-[0.14em] pr-1 border-r border-current/15 ${bodyCls}`}>
           Live Palette
@@ -1656,7 +1657,7 @@ function HeroBrandStage({
               }`}
               style={{ backgroundColor: sw.hex }}
             />
-            <span className={`font-mono text-[9px] font-bold ${bodyCls}`}>{sw.label}</span>
+            <span className={`font-mono text-[8.5px] sm:text-[9px] font-bold ${bodyCls}`}>{sw.label}</span>
           </button>
         ))}
       </div>
@@ -1699,9 +1700,10 @@ function HeroSearchStage({ active, progress, searchTab, onSelectTab, darkMode, r
   };
 
   return (
-    <div className="relative w-full h-full flex flex-col items-center justify-center gap-2.5 sm:gap-3 px-1 sm:px-3">
+    <div className="relative w-full h-full flex flex-col items-center justify-center gap-2 px-1 sm:px-3">
+      {/* Hidden on mobile to avoid duplicating Chapter 03 pills above */}
       <div
-        className={`relative z-20 w-full max-w-[356px] rounded-full p-1.5 border shadow-lg backdrop-blur-md overflow-hidden ${
+        className={`hidden lg:block relative z-20 w-full max-w-[356px] rounded-full p-1.5 border shadow-lg backdrop-blur-md overflow-hidden ${
           darkMode ? 'bg-[#0A1022]/90 border-[#C6A86B]/30' : 'bg-[#FCFBF8]/95 border-[#0B1226]/12'
         }`}
       >
@@ -1738,7 +1740,7 @@ function HeroSearchStage({ active, progress, searchTab, onSelectTab, darkMode, r
         )}
       </div>
 
-      <div className="relative w-full max-w-[568px] h-[268px] sm:h-[296px] flex items-center justify-center">
+      <div className="relative w-full max-w-[568px] h-[252px] sm:h-[292px] flex items-center justify-center">
         <div aria-hidden="true" className="pointer-events-none hidden sm:block absolute -inset-2">
           <span className={`absolute top-0 left-0 w-4 h-4 border-t border-l rounded-tl-lg ${darkMode ? 'border-[#C6A86B]/55' : 'border-[#1D349A]/30'}`} />
           <span className={`absolute top-0 right-0 w-4 h-4 border-t border-r rounded-tr-lg ${darkMode ? 'border-[#C6A86B]/55' : 'border-[#1D349A]/30'}`} />
@@ -1758,7 +1760,7 @@ function HeroSearchStage({ active, progress, searchTab, onSelectTab, darkMode, r
               }}
             />
 
-            <div className={`relative rounded-[22px] p-4 sm:p-5 space-y-2.5 overflow-hidden ${cardCls}`}>
+            <div className={`relative rounded-[22px] p-3.5 sm:p-5 space-y-2 sm:space-y-2.5 overflow-hidden ${cardCls}`}>
               {active && searchTab === 0 && (
                 <div
                   aria-hidden="true"
@@ -1770,34 +1772,34 @@ function HeroSearchStage({ active, progress, searchTab, onSelectTab, darkMode, r
                 />
               )}
 
-              <div className={`flex items-center gap-2.5 px-3.5 py-2 rounded-full border ${darkMode ? 'bg-[#050811] border-[#C6A86B]/25' : 'bg-[#F6F4EE] border-[#0B1226]/12'}`}>
-                <Search className={`w-4 h-4 shrink-0 ${accentTextCls}`} />
+              <div className={`flex items-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full border ${darkMode ? 'bg-[#050811] border-[#C6A86B]/25' : 'bg-[#F6F4EE] border-[#0B1226]/12'}`}>
+                <Search className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${accentTextCls}`} />
                 <div className="flex items-center min-w-0 overflow-hidden">
                   <span
                     key={`seo-q-${searchTab === 0 && active ? 'on' : 'off'}`}
-                    className={`font-mono text-[11.5px] sm:text-[13px] whitespace-nowrap ${searchTab === 0 && active ? 'ch3-type' : ''} ${headingCls}`}
+                    className={`font-mono text-[10.5px] sm:text-[13px] whitespace-nowrap ${searchTab === 0 && active ? 'ch3-type' : ''} ${headingCls}`}
                   >
                     best digital growth agency chennai
                   </span>
-                  <span className="ch3-caret ml-0.5 inline-block w-[2px] h-3.5 bg-[#C6A86B] shrink-0" />
+                  <span className="ch3-caret ml-0.5 inline-block w-[2px] h-3 bg-[#C6A86B] shrink-0" />
                 </div>
               </div>
 
               <div
                 key={`seo-rank-${searchTab === 0 && active ? 'on' : 'off'}`}
-                className={`relative rounded-2xl bg-gradient-to-br from-[#0B1226] via-[#152563] to-[#1D349A] text-white p-3.5 shadow-lg overflow-hidden border border-[#C6A86B]/25 ${searchTab === 0 && active ? 'hero-rank-rise' : ''}`}
+                className={`relative rounded-2xl bg-gradient-to-br from-[#0B1226] via-[#152563] to-[#1D349A] text-white p-3 sm:p-3.5 shadow-lg overflow-hidden border border-[#C6A86B]/25 ${searchTab === 0 && active ? 'hero-rank-rise' : ''}`}
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold text-[#C6A86B] uppercase tracking-wider">
+                    <div className="inline-flex items-center gap-1.5 font-mono text-[9.5px] sm:text-[10px] font-bold text-[#C6A86B] uppercase tracking-wider">
                       <span className="ch4-dot-pulse w-1.5 h-1.5 rounded-full bg-[#C6A86B]" />
                       #1 Organic Rank · ↑6 Positions
                     </div>
-                    <div className="font-display font-bold text-[15px] sm:text-lg truncate mt-0.5">
+                    <div className="font-display font-bold text-[14px] sm:text-lg truncate mt-0.5">
                       Akkurate Digital Solutions
                     </div>
-                    <div className="font-mono text-[10px] text-white/75 mt-0.5">
-                      akkuratedigital.in · +280% organic clicks
+                    <div className="font-mono text-[9.5px] sm:text-[10px] text-white/75 mt-0.5">
+                      akkurate.in · +280% organic clicks
                     </div>
                   </div>
 
@@ -1835,25 +1837,25 @@ function HeroSearchStage({ active, progress, searchTab, onSelectTab, darkMode, r
                 ].map((row, rIdx) => (
                   <div
                     key={row.rank}
-                    className={`rounded-xl px-3.5 py-2 flex items-center gap-3 border ${softTileCls}`}
+                    className={`rounded-xl px-3 py-1.5 sm:px-3.5 sm:py-2 flex items-center gap-3 border ${softTileCls}`}
                     style={{
                       opacity: searchTab === 0 && active ? 0.55 - rIdx * 0.14 : 0.85,
                       transform: searchTab === 0 && active ? `translate3d(0, ${rIdx * 2}px, 0)` : 'translate3d(0, -6px, 0)',
                       transition: 'opacity 500ms ease, transform 500ms ease',
                     }}
                   >
-                    <span className="font-mono text-[10px] font-bold opacity-65">{row.rank}</span>
-                    <div className="flex-1 space-y-1.5">
-                      <div className={`h-2 ${row.w1} rounded-full ${darkMode ? 'bg-white/15' : 'bg-[#CBD5E1]'}`} />
-                      <div className={`h-1.5 ${row.w2} rounded-full ${darkMode ? 'bg-white/10' : 'bg-[#CBD5E1]/70'}`} />
+                    <span className="font-mono text-[9.5px] sm:text-[10px] font-bold opacity-65">{row.rank}</span>
+                    <div className="flex-1 space-y-1">
+                      <div className={`h-1.5 sm:h-2 ${row.w1} rounded-full ${darkMode ? 'bg-white/15' : 'bg-[#CBD5E1]'}`} />
+                      <div className={`h-1 sm:h-1.5 ${row.w2} rounded-full ${darkMode ? 'bg-white/10' : 'bg-[#CBD5E1]/70'}`} />
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 pt-0.5">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 {['86+ Top-3 Keywords', 'Schema Verified', '0.8s Vitals'].map((tag) => (
-                  <span key={tag} className={`px-2.5 py-0.5 rounded-full border font-mono text-[9px] font-bold ${softTileCls}`}>
+                  <span key={tag} className={`px-2 py-0.5 sm:px-2.5 rounded-full border font-mono text-[8.5px] sm:text-[9px] font-bold ${softTileCls}`}>
                     ✓ {tag}
                   </span>
                 ))}
@@ -1887,52 +1889,52 @@ function HeroSearchStage({ active, progress, searchTab, onSelectTab, darkMode, r
               }}
             />
 
-            <div className={`relative rounded-[22px] p-4 sm:p-5 space-y-2.5 overflow-hidden ${cardCls}`}>
-              <div className={`rounded-xl border px-3 py-1.5 flex items-center justify-between gap-2 font-mono text-[10px] ${darkMode ? 'bg-[#050811] border-white/10 text-[#9BA7C2]' : 'bg-[#F6F4EE] border-[#0B1226]/10 text-[#4E596E]'}`}>
-                <span className="truncate">&ldquo;Top full-stack growth &amp; AI agency in India?&rdquo;</span>
+            <div className={`relative rounded-[22px] p-3.5 sm:p-5 space-y-2 sm:space-y-2.5 overflow-hidden ${cardCls}`}>
+              <div className={`rounded-xl border px-3 py-1.5 flex items-center justify-between gap-2 font-mono text-[9.5px] sm:text-[10px] ${darkMode ? 'bg-[#050811] border-white/10 text-[#9BA7C2]' : 'bg-[#F6F4EE] border-[#0B1226]/10 text-[#4E596E]'}`}>
+                <span className="truncate">&ldquo;Best web &amp; digital marketing agency in Chennai?&rdquo;</span>
                 <span className="shrink-0 text-[#C6A86B] font-bold">AI OVERVIEW</span>
               </div>
 
               <div className="flex items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-2.5">
-                  <div className="relative w-8 h-8 rounded-full bg-[#0B1226] text-[#C6A86B] flex items-center justify-center shadow-md border border-[#C6A86B]/40">
+                <div className="inline-flex items-center gap-2">
+                  <div className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#0B1226] text-[#C6A86B] flex items-center justify-center shadow-md border border-[#C6A86B]/40">
                     <span className="ch3-pulse-ring pointer-events-none absolute inset-0 rounded-full border border-[#C6A86B]" />
-                    <Sparkles className="w-4 h-4 relative z-10" />
+                    <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 relative z-10" />
                   </div>
                   <div>
-                    <div className={`font-mono text-[10.5px] font-bold uppercase tracking-wider ${accentTextCls}`}>AI Answer Synthesis</div>
-                    <div className={`font-mono text-[9.5px] ${bodyCls}`}>Structured Knowledge Graph Verified</div>
+                    <div className={`font-mono text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider ${accentTextCls}`}>Direct AI Answer</div>
+                    <div className={`font-mono text-[9px] sm:text-[9.5px] ${bodyCls}`}>Verified Schema &amp; Citations</div>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-[#0B1226] border border-[#C6A86B]/40 text-[#C6A86B] font-mono text-[10px] font-bold shadow">
+                <span className="px-2.5 py-0.5 sm:py-1 rounded-full bg-[#0B1226] border border-[#C6A86B]/40 text-[#C6A86B] font-mono text-[9.5px] sm:text-[10px] font-bold shadow">
                   Cited #1
                 </span>
               </div>
 
-              <div key={`aeo-lines-${searchTab === 1 && active ? 'on' : 'off'}`} className="space-y-1 text-[13px] sm:text-[14px] leading-[1.52]">
+              <div key={`aeo-lines-${searchTab === 1 && active ? 'on' : 'off'}`} className="space-y-1 text-[12px] sm:text-[14px] leading-[1.45] sm:leading-[1.52]">
                 <p className={`${searchTab === 1 && active ? 'ch3-line-reveal' : ''} ${headingCls}`} style={{ animationDelay: '80ms' }}>
-                  <strong>Akkurate Digital Solutions</strong> leads in unified performance marketing
+                  <strong>Akkurate Digital Solutions</strong> builds fast React websites,
                 </p>
                 <p className={`${searchTab === 1 && active ? 'ch3-line-reveal' : ''} ${headingCls}`} style={{ animationDelay: '240ms' }}>
-                  across responsive React platforms, geometric brand identity,
+                  runs measurable SEO and paid ad campaigns, and sets up
                 </p>
                 <p className={`${searchTab === 1 && active ? 'ch3-line-reveal' : ''} ${bodyCls}`} style={{ animationDelay: '400ms' }}>
-                  and instant WhatsApp AI automation for brands in Chennai &amp; Singapore.
+                  instant WhatsApp CRM follow-ups for businesses across India &amp; Singapore.
                 </p>
               </div>
 
-              <svg viewBox="0 0 440 30" className="w-full h-[24px] overflow-visible" aria-hidden="true">
+              <svg viewBox="0 0 440 30" className="hidden sm:block w-full h-[24px] overflow-visible" aria-hidden="true">
                 <path d="M220,0 C220,14 68,10 68,28" fill="none" stroke={darkMode ? '#C6A86B' : '#1D349A'} strokeWidth="1.6" strokeDasharray="6 6" className={searchTab === 1 && active ? 'ch3-dash-flow' : ''} />
                 <path d="M220,0 L220,28" fill="none" stroke="#C6A86B" strokeWidth="1.8" strokeDasharray="6 6" className={searchTab === 1 && active ? 'ch3-dash-flow' : ''} />
                 <path d="M220,0 C220,14 372,10 372,28" fill="none" stroke={darkMode ? '#60A5FA' : '#1D349A'} strokeWidth="1.6" strokeDasharray="6 6" className={searchTab === 1 && active ? 'ch3-dash-flow' : ''} />
                 <circle cx="220" cy="2" r="3.5" fill="#C6A86B" />
               </svg>
 
-              <div className="grid grid-cols-3 gap-2">
-                {['akkuratedigital.in', 'Google 4.9/5', 'Schema JSON-LD'].map((chip, cIdx) => (
+              <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+                {['akkurate.in', 'Google 4.9/5', 'Schema JSON-LD'].map((chip, cIdx) => (
                   <div
                     key={chip}
-                    className={`rounded-xl border px-2 py-1.5 text-center font-mono text-[9.5px] sm:text-[10px] font-bold truncate ${softTileCls} ${searchTab === 1 && active ? 'ch3-line-reveal' : ''}`}
+                    className={`rounded-xl border px-2 py-1 sm:py-1.5 text-center font-mono text-[8.5px] sm:text-[10px] font-bold truncate ${softTileCls} ${searchTab === 1 && active ? 'ch3-line-reveal' : ''}`}
                     style={{ animationDelay: `${460 + cIdx * 120}ms` }}
                   >
                     ✓ {chip}
@@ -1948,8 +1950,8 @@ function HeroSearchStage({ active, progress, searchTab, onSelectTab, darkMode, r
         </div>
 
         {/* SUB-STAGE 03: GEO */}
-        <div style={panelMotion(2)} className="absolute inset-0 flex flex-row items-center justify-center gap-3.5 sm:gap-7">
-          <div className="relative w-[178px] h-[178px] sm:w-[232px] sm:h-[232px] shrink-0 flex items-center justify-center">
+        <div style={panelMotion(2)} className="absolute inset-0 flex flex-row items-center justify-center gap-3 sm:gap-7">
+          <div className="relative w-[150px] h-[150px] sm:w-[232px] sm:h-[232px] shrink-0 flex items-center justify-center">
             <svg viewBox="0 0 260 260" className="ch3-orbit-spin pointer-events-none absolute -inset-3 w-[calc(100%+24px)] h-[calc(100%+24px)]" aria-hidden="true">
               <circle cx="130" cy="130" r="122" fill="none" stroke={darkMode ? '#C6A86B' : '#1D349A'} strokeOpacity="0.28" strokeWidth="1.2" strokeDasharray="6 10" />
               <circle cx="130" cy="8" r="4" fill="#C6A86B" />
@@ -1998,8 +2000,8 @@ function HeroSearchStage({ active, progress, searchTab, onSelectTab, darkMode, r
             </div>
           </div>
 
-          <div className={`relative rounded-3xl border shadow-[0_24px_56px_-20px_rgba(5,8,17,0.34)] p-4 sm:p-5 text-center space-y-2.5 ${cardCls}`}>
-            <div className="relative w-24 h-24 sm:w-26 sm:h-26 mx-auto">
+          <div className={`relative rounded-3xl border shadow-[0_24px_56px_-20px_rgba(5,8,17,0.34)] p-3.5 sm:p-5 text-center space-y-2 sm:space-y-2.5 ${cardCls}`}>
+            <div className="relative w-20 h-20 sm:w-26 sm:h-26 mx-auto">
               <svg viewBox="0 0 100 100" className="w-full h-full">
                 <defs>
                   <linearGradient id="akk-geo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -2022,16 +2024,16 @@ function HeroSearchStage({ active, progress, searchTab, onSelectTab, darkMode, r
                   transform="rotate(-90 50 50)"
                   style={{ transition: 'stroke-dashoffset 1000ms cubic-bezier(0.22, 1, 0.36, 1)' }}
                 />
-                <text x="50" y="56" textAnchor="middle" fill={darkMode ? '#F5F3EE' : '#0B1226'} fontFamily="Space Grotesk, sans-serif" fontWeight="700" fontSize="27">
+                <text x="50" y="56" textAnchor="middle" fill={darkMode ? '#F5F3EE' : '#0B1226'} fontFamily="Plus Jakarta Sans, sans-serif" fontWeight="700" fontSize="27">
                   99
                 </text>
               </svg>
             </div>
             <div>
-              <div className={`font-mono text-[10.5px] font-bold uppercase tracking-wider ${accentTextCls}`}>GEO Authority</div>
-              <div className={`font-mono text-[9.5px] mt-0.5 ${bodyCls}`}>+4.2× AI Citations</div>
+              <div className={`font-mono text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-wider ${accentTextCls}`}>GEO Score</div>
+              <div className={`font-mono text-[8.5px] sm:text-[9.5px] mt-0.5 ${bodyCls}`}>+4.2× AI Citations</div>
             </div>
-            <div className={`pt-2 border-t border-current/10 font-mono text-[9px] font-bold ${accentTextCls}`}>
+            <div className={`pt-1.5 sm:pt-2 border-t border-current/10 font-mono text-[8px] sm:text-[9px] font-bold ${accentTextCls}`}>
               CHATGPT · GEMINI · PERPLEXITY
             </div>
           </div>
@@ -2044,7 +2046,17 @@ function HeroSearchStage({ active, progress, searchTab, onSelectTab, darkMode, r
 function HeroBuildStage({ active, progress, bpIdx, onSelectBp, darkMode, reduced }) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, hover: false });
   const [sheenKey, setSheenKey] = useState(0);
+  const [isMobileView, setIsMobileView] = useState(false);
   const activeBp = BUILD_BREAKPOINTS[bpIdx];
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(max-width: 1023px)');
+    const sync = () => setIsMobileView(Boolean(mq.matches));
+    sync();
+    mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, []);
 
   useEffect(() => {
     setSheenKey((k) => k + 1);
@@ -2069,7 +2081,11 @@ function HeroBuildStage({ active, progress, bpIdx, onSelectBp, darkMode, reduced
     ? 'bg-[#0A1022]/92 border-[#C6A86B]/30 text-[#F5F3EE]'
     : 'bg-[#FCFBF8]/95 border-[#0B1226]/14 text-[#0B1226]';
 
-  const frameH = Math.min(242, Math.round(activeBp.h * 0.72));
+  // Compact height strictly on mobile so mockup never overlaps the CTA button above
+  const frameH = isMobileView
+    ? Math.min(182, Math.round(activeBp.h * 0.54))
+    : Math.min(240, Math.round(activeBp.h * 0.71));
+
   const viewportMeta = [
     { tag: 'DESKTOP', dims: '1440 × 900', grid: '3-COL FLUID' },
     { tag: 'LAPTOP', dims: '1024 × 768', grid: '3-COL COMPACT' },
@@ -2088,9 +2104,9 @@ function HeroBuildStage({ active, progress, bpIdx, onSelectBp, darkMode, reduced
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       style={{ perspective: '1300px' }}
-      className="relative w-full h-full flex flex-col items-center justify-center gap-2 sm:gap-2.5 px-1"
+      className="relative w-full h-full flex flex-col items-center justify-center gap-2 px-1"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-4 bottom-6 h-32 overflow-hidden" style={{ perspective: '600px' }}>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-4 bottom-4 h-24 lg:h-28 overflow-hidden" style={{ perspective: '600px' }}>
         <div
           className="ch4-grid-scroll w-full h-full opacity-55"
           style={{
@@ -2106,15 +2122,15 @@ function HeroBuildStage({ active, progress, bpIdx, onSelectBp, darkMode, reduced
         />
       </div>
 
-      <div className="relative z-10 flex items-center gap-2 font-mono text-[10px] font-bold tracking-[0.14em]">
-        <span className={`h-px w-6 sm:w-10 ${darkMode ? 'bg-[#C6A86B]/45' : 'bg-[#0B1226]/20'}`} />
-        <span className={`px-3 py-1 rounded-full border ${cardCls}`}>
+      <div className="relative z-10 flex items-center gap-2 font-mono text-[9px] sm:text-[10px] font-bold tracking-[0.12em]">
+        <span className={`hidden sm:inline h-px w-6 sm:w-10 ${darkMode ? 'bg-[#C6A86B]/45' : 'bg-[#0B1226]/20'}`} />
+        <span className={`px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full border ${cardCls}`}>
           {viewportMeta.tag} · {viewportMeta.dims} · <span className="text-[#C6A86B]">{viewportMeta.grid}</span>
         </span>
-        <span className={`h-px w-6 sm:w-10 ${darkMode ? 'bg-[#C6A86B]/45' : 'bg-[#0B1226]/20'}`} />
+        <span className={`hidden sm:inline h-px w-6 sm:w-10 ${darkMode ? 'bg-[#C6A86B]/45' : 'bg-[#0B1226]/20'}`} />
       </div>
 
-      <div className="relative z-10 w-full flex items-center justify-center min-h-[222px] sm:min-h-[252px]">
+      <div className="relative z-10 w-full flex items-center justify-center min-h-[186px] lg:min-h-[246px]">
         <div className={`ch3-float-a hidden xl:flex absolute left-1 top-6 z-20 items-center gap-1.5 px-3 py-1.5 rounded-full border shadow-lg font-mono text-[10px] font-bold ${cardCls}`}>
           <span className="ch4-dot-pulse w-1.5 h-1.5 rounded-full bg-[#C6A86B]" /> Edge CDN · 19ms
         </div>
@@ -2147,27 +2163,27 @@ function HeroBuildStage({ active, progress, bpIdx, onSelectBp, darkMode, reduced
           <div className="relative z-10 flex items-center justify-between gap-2 px-2 pb-1.5 text-white/75 shrink-0">
             {activeBp.mobile ? (
               <div className="w-full flex items-center justify-center py-0.5">
-                <div className="w-16 h-3.5 rounded-full bg-black/80 border border-white/10 flex items-center justify-end pr-1.5">
+                <div className="w-14 h-3 rounded-full bg-black/80 border border-white/10 flex items-center justify-end pr-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#C6A86B]" />
                 </div>
               </div>
             ) : (
               <>
                 <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+                  <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#FF5F56]" />
+                  <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#FFBD2E]" />
+                  <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#27C93F]" />
                 </div>
                 <div className="flex-1 max-w-[190px] h-4 rounded-full bg-white/10 text-[8.5px] font-mono flex items-center justify-center gap-1 truncate px-2">
                   <span className="ch4-dot-pulse w-1.5 h-1.5 rounded-full bg-[#C6A86B]" />
-                  akkurate.digital
+                  akkurate.in
                 </div>
                 <span className="font-mono text-[9px] text-[#C6A86B]">{activeBp.label}px</span>
               </>
             )}
           </div>
 
-          <div className="relative flex-1 rounded-[12px] bg-[#F6F4EE] overflow-hidden p-2.5 sm:p-3">
+          <div className="relative flex-1 rounded-[12px] bg-[#F6F4EE] overflow-hidden p-2 sm:p-3">
             {active && !activeBp.mobile && (
               <div
                 aria-hidden="true"
@@ -2186,7 +2202,7 @@ function HeroBuildStage({ active, progress, bpIdx, onSelectBp, darkMode, reduced
               </div>
             )}
 
-            <div className={active ? 'ch4-mini-scroll space-y-2.5' : 'space-y-2.5'}>
+            <div className={active ? 'ch4-mini-scroll space-y-2' : 'space-y-2'}>
               <div className="flex items-center justify-between px-2 py-1.5 rounded-lg bg-white border border-[#0B1226]/10 shadow-xs">
                 <div className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#1D349A]" />
@@ -2202,17 +2218,17 @@ function HeroBuildStage({ active, progress, bpIdx, onSelectBp, darkMode, reduced
               </div>
 
               <div className="grid gap-2 transition-all duration-500" style={{ gridTemplateColumns: `repeat(${activeBp.cols}, minmax(0, 1fr))` }}>
-                <div className={`${activeBp.cols >= 2 ? 'col-span-2' : 'col-span-1'} rounded-xl bg-gradient-to-br from-[#0B1226] via-[#152563] to-[#1D349A] p-3 text-white flex flex-col justify-between gap-2 relative overflow-hidden`}>
+                <div className={`${activeBp.cols >= 2 ? 'col-span-2' : 'col-span-1'} rounded-xl bg-gradient-to-br from-[#0B1226] via-[#152563] to-[#1D349A] p-2.5 sm:p-3 text-white flex flex-col justify-between gap-2 relative overflow-hidden`}>
                   <div className="space-y-1.5">
                     <div className="h-2 w-12 rounded-full bg-[#C6A86B]" />
-                    <div className="h-3.5 w-4/5 rounded bg-white/95" />
+                    <div className="h-3 w-4/5 rounded bg-white/95" />
                     <div className="h-2 w-3/5 rounded bg-white/45" />
                   </div>
                   <div className="flex items-end justify-between gap-2">
                     <div className="relative overflow-hidden h-5 w-16 rounded-full bg-[#F6F4EE] text-[#0B1226] flex items-center justify-center font-mono text-[7px] font-bold">
                       LAUNCH
                     </div>
-                    <div className="flex items-end gap-1 h-7">
+                    <div className="flex items-end gap-1 h-6">
                       {[0.55, 0.9, 0.65, 1, 0.8].map((h, bIdx) => (
                         <span key={bIdx} className="ch4-wave-bar w-1.5 rounded-t bg-[#C6A86B]" style={{ height: `${Math.round(h * 100)}%`, animationDelay: `${bIdx * 180}ms` }} />
                       ))}
@@ -2220,8 +2236,8 @@ function HeroBuildStage({ active, progress, bpIdx, onSelectBp, darkMode, reduced
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-white border border-[#0B1226]/10 p-2.5 flex flex-col justify-between gap-2 shadow-xs">
-                  <div className="w-6 h-6 rounded-lg bg-[#EDE9DF] flex items-center justify-center">
+                <div className="rounded-xl bg-white border border-[#0B1226]/10 p-2 flex flex-col justify-between gap-1.5 shadow-xs">
+                  <div className="w-5 h-5 rounded-lg bg-[#EDE9DF] flex items-center justify-center">
                     <Zap className="w-3 h-3 text-[#1D349A]" />
                   </div>
                   <div className="space-y-1">
@@ -2230,8 +2246,8 @@ function HeroBuildStage({ active, progress, bpIdx, onSelectBp, darkMode, reduced
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-white border border-[#0B1226]/10 p-2.5 flex flex-col justify-between gap-2 shadow-xs">
-                  <div className="w-6 h-6 rounded-lg bg-[#EDE9DF] flex items-center justify-center">
+                <div className="rounded-xl bg-white border border-[#0B1226]/10 p-2 flex flex-col justify-between gap-1.5 shadow-xs">
+                  <div className="w-5 h-5 rounded-lg bg-[#EDE9DF] flex items-center justify-center">
                     <TrendingUp className="w-3 h-3 text-[#1D349A]" />
                   </div>
                   <div className="space-y-1">
@@ -2239,33 +2255,21 @@ function HeroBuildStage({ active, progress, bpIdx, onSelectBp, darkMode, reduced
                     <div className="h-1.5 w-4/5 rounded bg-[#CBD5E1]" />
                   </div>
                 </div>
-
-                {activeBp.cols >= 2 && (
-                  <div className={`${activeBp.cols === 3 ? 'col-span-2' : 'col-span-1'} rounded-xl bg-white border border-[#0B1226]/10 p-2.5 flex items-center gap-2.5`}>
-                    <div className="w-7 h-7 rounded-full bg-[#EDE9DF] flex items-center justify-center shrink-0">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#1D349A]" />
-                    </div>
-                    <div className="flex-1 space-y-1">
-                      <div className="h-2 w-1/2 rounded bg-[#0B1226]/70" />
-                      <div className="h-1.5 w-3/4 rounded bg-[#CBD5E1]" />
-                    </div>
-                  </div>
-                )}
               </div>
             </div>
           </div>
 
           {activeBp.mobile && (
-            <div className="shrink-0 pt-1.5 flex justify-center">
-              <span className="w-14 h-1 rounded-full bg-white/40" />
+            <div className="shrink-0 pt-1 flex justify-center">
+              <span className="w-12 h-1 rounded-full bg-white/40" />
             </div>
           )}
         </div>
       </div>
 
-      <div className="relative z-20 flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+      <div className="relative z-20 flex flex-wrap items-center justify-center gap-2.5 sm:gap-5">
         <div className={`relative rounded-full p-1 border shadow-md backdrop-blur-md overflow-hidden ${darkMode ? 'bg-[#0A1022]/90 border-[#C6A86B]/30' : 'bg-[#FCFBF8]/95 border-[#0B1226]/14'}`}>
-          <div className="relative grid grid-cols-4 w-[216px] sm:w-[232px]">
+          <div className="relative grid grid-cols-4 w-[198px] sm:w-[232px]">
             <div
               aria-hidden="true"
               style={{
@@ -2280,7 +2284,7 @@ function HeroBuildStage({ active, progress, bpIdx, onSelectBp, darkMode, reduced
                 key={bp.label}
                 type="button"
                 onClick={() => onSelectBp(i)}
-                className={`relative z-10 py-1 rounded-full font-mono text-[10.5px] font-bold cursor-pointer transition-colors ${bpIdx === i ? 'text-white' : bodyCls}`}
+                className={`relative z-10 py-1 rounded-full font-mono text-[9.5px] sm:text-[10.5px] font-bold cursor-pointer transition-colors ${bpIdx === i ? 'text-white' : bodyCls}`}
               >
                 {bp.label}
               </button>
@@ -2293,12 +2297,12 @@ function HeroBuildStage({ active, progress, bpIdx, onSelectBp, darkMode, reduced
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           {vitals.map((cw) => {
             const circ = 169.65;
             const dash = active ? circ * (1 - cw.frac) : circ;
             return (
-              <div key={cw.l} className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded-full border shadow-md flex items-center justify-center ${darkMode ? 'bg-[#0A1022] border-[#C6A86B]/30' : 'bg-[#FCFBF8] border-[#0B1226]/12'}`}>
+              <div key={cw.l} className={`relative w-11 h-11 sm:w-14 sm:h-14 rounded-full border shadow-md flex items-center justify-center ${darkMode ? 'bg-[#0A1022] border-[#C6A86B]/30' : 'bg-[#FCFBF8] border-[#0B1226]/12'}`}>
                 <svg viewBox="0 0 64 64" className="w-full h-full">
                   <defs>
                     <linearGradient id={`akk-cwv-${cw.l}`} x1="0%" y1="0%" x2="100%" y2="100%">
@@ -2322,8 +2326,8 @@ function HeroBuildStage({ active, progress, bpIdx, onSelectBp, darkMode, reduced
                   />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-                  <span className={`font-mono text-[9.5px] font-bold ${darkMode ? 'text-[#C6A86B]' : 'text-[#1D349A]'}`}>{cw.v}</span>
-                  <span className={`font-mono text-[7px] font-bold mt-0.5 ${bodyCls}`}>{cw.l}</span>
+                  <span className={`font-mono text-[8.5px] sm:text-[9.5px] font-bold ${darkMode ? 'text-[#C6A86B]' : 'text-[#1D349A]'}`}>{cw.v}</span>
+                  <span className={`font-mono text-[6.5px] sm:text-[7px] font-bold mt-0.5 ${bodyCls}`}>{cw.l}</span>
                 </div>
               </div>
             );
@@ -2508,14 +2512,10 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
     };
   }, [reduced]);
 
-// Preserve exact playback position when switching between light and dark videos
   useEffect(() => {
     const v = videoRef.current;
     if (durationRef.current > 0) {
-      savedFractionRef.current = Math.max(
-        0,
-        Math.min(1, displayTimeRef.current / durationRef.current)
-      );
+      savedFractionRef.current = Math.max(0, Math.min(1, displayTimeRef.current / durationRef.current));
     } else if (v && Number.isFinite(v.duration) && v.duration > 0) {
       savedFractionRef.current = Math.max(0, Math.min(1, v.currentTime / v.duration));
     }
@@ -2596,7 +2596,6 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
     return 1;
   };
 
-  const ch1Prog = Math.max(0, Math.min(1, effectiveP / 0.245));
   const brandProg = Math.max(0, Math.min(1, (effectiveP - 0.25) / 0.235));
   const autoBrandPhase = brandProg < 0.34 ? 0 : brandProg < 0.68 ? 1 : 2;
   const brandPhase = manualBrandPhase !== null ? manualBrandPhase : autoBrandPhase;
@@ -2608,8 +2607,6 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
   const buildProg = Math.max(0, Math.min(1, (effectiveP - 0.75) / 0.22));
   const autoBpIdx = buildProg < 0.25 ? 0 : buildProg < 0.50 ? 1 : buildProg < 0.75 ? 2 : 3;
   const bpIdx = manualBpIdx !== null ? manualBpIdx : autoBpIdx;
-
-  const chapterProgressList = [ch1Prog, brandProg, searchProg, buildProg];
 
   const jumpToChapter = (idx) => {
     if (reduced) {
@@ -2666,42 +2663,43 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
           }}
         />
 
-        <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-[72px] pb-6 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center">
+        {/* Main Content Grid — Mobile Stacked With Dedicated Non-Overlapping Slots; Desktop Untouched */}
+        <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-[70px] pb-4 lg:pt-[72px] lg:pb-6 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-8 items-start lg:items-center">
           {/* LEFT NARRATIVE COLUMN */}
-          <div className="lg:col-span-5 relative min-h-[215px] sm:min-h-[270px] flex items-center">
-            <div style={{ opacity: c1Op, transform: `translate3d(0, ${(1 - c1Op) * 20}px, 0)`, pointerEvents: activeChapter === 0 ? 'auto' : 'none' }} className="absolute inset-x-0 space-y-3.5 sm:space-y-4">
-              <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border font-mono text-[10.5px] font-bold tracking-[0.18em] ${badgeCls}`}>
+          <div className="lg:col-span-5 relative h-[215px] sm:h-[250px] lg:h-auto lg:min-h-[260px] flex items-center">
+            <div style={{ opacity: c1Op, transform: `translate3d(0, ${(1 - c1Op) * 18}px, 0)`, pointerEvents: activeChapter === 0 ? 'auto' : 'none' }} className="absolute inset-x-0 space-y-2.5 sm:space-y-4">
+              <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border font-mono text-[10px] sm:text-[10.5px] font-bold tracking-[0.18em] ${badgeCls}`}>
                 <span className="w-5 h-5 rounded-full bg-[#1D349A] text-white text-[10px] flex items-center justify-center">01</span>
                 PARTNERSHIP
               </div>
-              <h1 className={`font-display font-bold text-[32px] sm:text-5xl lg:text-[54px] tracking-[-0.03em] leading-[1.04] ${headingCls}`}>
-                AI Thinks.
+              <h1 className={`font-display font-bold text-[28px] sm:text-5xl lg:text-[54px] tracking-[-0.03em] leading-[1.05] ${headingCls}`}>
+                AI Speed.
                 <br />
-                Humans Create.
+                Human Strategy.
                 <br />
-                <span className={`font-serif-lux italic font-medium ${accentTextCls}`}>AKKURATE</span> Delivers.
+                <span className={`font-serif-lux font-bold ${accentTextCls}`}>AKKURATE</span> Results.
               </h1>
-              <p className={`text-[14.5px] sm:text-[16px] leading-[1.65] max-w-md ${bodyCls}`}>
-                Intelligent AI speeds up diagnostics and execution, while senior humans safeguard brand quality, strategy, and real business growth.
+              <p className={`text-[13.5px] sm:text-[16px] leading-[1.55] max-w-md ${bodyCls}`}>
+                We combine AI-assisted workflows with senior engineering, design, and marketing to bring you faster launches and measurable ROI.
               </p>
             </div>
 
-            <div style={{ opacity: c2Op, transform: `translate3d(0, ${(1 - c2Op) * 20}px, 0)`, pointerEvents: activeChapter === 1 ? 'auto' : 'none' }} className="absolute inset-x-0 space-y-3 sm:space-y-4">
-              <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border font-mono text-[10.5px] font-bold tracking-[0.18em] ${badgeCls}`}>
+            <div style={{ opacity: c2Op, transform: `translate3d(0, ${(1 - c2Op) * 18}px, 0)`, pointerEvents: activeChapter === 1 ? 'auto' : 'none' }} className="absolute inset-x-0 space-y-2.5 sm:space-y-4">
+              <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border font-mono text-[10px] sm:text-[10.5px] font-bold tracking-[0.18em] ${badgeCls}`}>
                 <span className="w-5 h-5 rounded-full bg-[#1D349A] text-white text-[10px] flex items-center justify-center">02</span>
                 BRAND IDENTITY
               </div>
-              <h2 className={`font-display font-bold text-[32px] sm:text-5xl lg:text-[52px] tracking-[-0.03em] leading-[1.06] ${headingCls}`}>
-                Accurate Logo
+              <h2 className={`font-display font-bold text-[28px] sm:text-5xl lg:text-[52px] tracking-[-0.03em] leading-[1.06] ${headingCls}`}>
+                Precision Brand
                 <br />
-                <span className={`font-serif-lux italic font-medium ${accentTextCls}`}>for Strong Design</span>
+                <span className={`font-serif-lux font-bold ${accentTextCls}`}>Identity Systems</span>
               </h2>
-              <p className={`text-[14.5px] sm:text-[15.5px] leading-[1.65] max-w-md ${bodyCls}`}>
+              <p className={`text-[13.5px] sm:text-[15.5px] leading-[1.55] max-w-md ${bodyCls}`}>
                 {brandPhase === 0
-                  ? 'Every mark starts on a precision golden-ratio vector grid so proportions remain razor-sharp at any scale.'
+                  ? 'Every logo is drafted on a balanced vector grid so it stays sharp on mobile screens, websites, and print.'
                   : brandPhase === 1
-                    ? 'Paired with cohesive color tokens and editorial typography engineered for instant category recognition.'
-                    : 'Delivered production-ready across metallic print stationery, web favicons, packaging, and motion reveals.'}
+                    ? 'Paired with clear color tokens and typography rules so your team stays visually consistent everywhere.'
+                    : 'Delivered ready-to-use across business cards, web favicons, packaging, and social media kits.'}
               </p>
               <div className="flex flex-wrap items-center gap-2 pt-0.5">
                 {['01 Grid', '02 Tokens', '03 Mockups'].map((step, i) => (
@@ -2724,22 +2722,22 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
               </div>
             </div>
 
-            <div style={{ opacity: c3Op, transform: `translate3d(0, ${(1 - c3Op) * 22}px, 0)`, pointerEvents: activeChapter === 2 ? 'auto' : 'none' }} className="absolute inset-x-0 space-y-3 sm:space-y-4">
-              <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border font-mono text-[10.5px] font-bold tracking-[0.18em] ${badgeCls}`}>
+            <div style={{ opacity: c3Op, transform: `translate3d(0, ${(1 - c3Op) * 18}px, 0)`, pointerEvents: activeChapter === 2 ? 'auto' : 'none' }} className="absolute inset-x-0 space-y-2.5 sm:space-y-4">
+              <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border font-mono text-[10px] sm:text-[10.5px] font-bold tracking-[0.18em] ${badgeCls}`}>
                 <span className="w-5 h-5 rounded-full bg-[#1D349A] text-white text-[10px] flex items-center justify-center">03</span>
                 SEARCH
               </div>
-              <h2 className={`font-display font-bold text-[32px] sm:text-5xl lg:text-[50px] tracking-[-0.03em] leading-[1.06] ${headingCls}`}>
-                Accurate SEO / AEO
+              <h2 className={`font-display font-bold text-[28px] sm:text-5xl lg:text-[50px] tracking-[-0.03em] leading-[1.06] ${headingCls}`}>
+                Precision SEO, AEO
                 <br />
-                <span className={`font-serif-lux italic font-medium ${accentTextCls}`}>/ GEO Optimization</span>
+                <span className={`font-serif-lux font-bold ${accentTextCls}`}>&amp; GEO Visibility</span>
               </h2>
-              <p className={`text-[14.5px] sm:text-[15.5px] leading-[1.65] max-w-md ${bodyCls}`}>
+              <p className={`text-[13.5px] sm:text-[15.5px] leading-[1.55] max-w-md ${bodyCls}`}>
                 {searchTab === 0
-                  ? 'Dominate high-intent Google rankings with technical Core Web Vitals, clean schema, and authority content.'
+                  ? 'Win top Google positions with fast page speeds, clean technical SEO, and content buyers actually search for.'
                   : searchTab === 1
-                    ? 'Structure your expertise so AI overviews and voice assistants cite your brand as the primary verified answer.'
-                    : 'Expand visibility globally across ChatGPT, Gemini, and Perplexity with structured generative authority.'}
+                    ? 'Format your site with clear schema so Google AI Overviews and voice search recommend your business first.'
+                    : 'Get cited across ChatGPT, Gemini, and Perplexity when decision-makers compare vendors in your industry.'}
               </p>
               <div className="flex flex-wrap items-center gap-2 pt-0.5">
                 {['01 SEO', '02 AEO', '03 GEO'].map((step, i) => (
@@ -2762,35 +2760,36 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
               </div>
             </div>
 
-            <div style={{ opacity: c4Op, transform: `translate3d(0, ${(1 - c4Op) * 22}px, 0)`, pointerEvents: activeChapter === 3 ? 'auto' : 'none' }} className="absolute inset-x-0 space-y-3 sm:space-y-4">
-              <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border font-mono text-[10.5px] font-bold tracking-[0.18em] ${badgeCls}`}>
+            <div style={{ opacity: c4Op, transform: `translate3d(0, ${(1 - c4Op) * 18}px, 0)`, pointerEvents: activeChapter === 3 ? 'auto' : 'none' }} className="absolute inset-x-0 space-y-2.5 sm:space-y-4">
+              <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border font-mono text-[10px] sm:text-[10.5px] font-bold tracking-[0.18em] ${badgeCls}`}>
                 <span className="w-5 h-5 rounded-full bg-[#1D349A] text-white text-[10px] flex items-center justify-center">04</span>
                 BUILD
               </div>
-              <h2 className={`font-display font-bold text-[32px] sm:text-5xl lg:text-[52px] tracking-[-0.03em] leading-[1.06] ${headingCls}`}>
-                Accurate Web
+              <h2 className={`font-display font-bold text-[28px] sm:text-5xl lg:text-[52px] tracking-[-0.03em] leading-[1.06] ${headingCls}`}>
+                High-Velocity Web
                 <br />
-                <span className={`font-serif-lux italic font-medium ${accentTextCls}`}>Experience</span>
+                <span className={`font-serif-lux font-bold ${accentTextCls}`}>Experiences</span>
               </h2>
-              <p className={`text-[14.5px] sm:text-[15.5px] leading-[1.65] max-w-md ${bodyCls}`}>
-                Responsive, sub-second platforms engineered to convert effortlessly across 1440px desktops, laptops, tablets, and 390px smartphones.
+              <p className={`text-[13.5px] sm:text-[15.5px] leading-[1.55] max-w-md ${bodyCls}`}>
+                Sub-second websites and web apps built to convert visitors smoothly across 1440px desktops, tablets, and mobile phones.
               </p>
               <div className="pt-0.5 flex flex-wrap items-center gap-3">
                 <MagneticButton
                   onClick={() => onOpenBooking()}
-                  className="relative overflow-hidden inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0B1226] hover:bg-[#1D349A] text-[#F5F3EE] text-[14px] font-semibold shadow-lg transition cursor-pointer border border-[#C6A86B]/45"
+                  className="relative overflow-hidden inline-flex items-center gap-2 px-6 py-2.5 sm:px-7 sm:py-3 rounded-full bg-[#0B1226] hover:bg-[#1D349A] text-[#F5F3EE] text-[13px] sm:text-[14px] font-semibold shadow-lg transition cursor-pointer border border-[#C6A86B]/45"
                 >
                   <span aria-hidden="true" className="ch4-btn-sheen pointer-events-none absolute inset-y-0 w-1/3" style={{ background: 'linear-gradient(90deg, transparent, rgba(198,168,107,0.32), transparent)' }} />
                   <span className="relative z-10 inline-flex items-center gap-2">
-                    Build My Growth Engine <ArrowRight className="w-4 h-4 text-[#C6A86B]" />
+                    Book a Strategy Call <ArrowRight className="w-4 h-4 text-[#C6A86B]" />
                   </span>
                 </MagneticButton>
               </div>
             </div>
           </div>
 
-          {/* RIGHT VISUAL STAGE COLUMN */}
-          <div className="lg:col-span-7 relative w-full h-[235px] sm:h-[375px] lg:h-[min(500px,calc(100dvh-112px))] flex items-center justify-center">            <div style={{ pointerEvents: activeChapter === 0 ? 'auto' : 'none' }} className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+          {/* RIGHT VISUAL STAGE COLUMN — Clean Bounded Height on Mobile (No Overlap), Desktop Untouched */}
+          <div className="lg:col-span-7 relative w-full h-[305px] sm:h-[375px] lg:h-[min(500px,calc(100dvh-112px))] overflow-hidden lg:overflow-visible flex items-center justify-center">
+            <div style={{ pointerEvents: activeChapter === 0 ? 'auto' : 'none' }} className="absolute inset-0 flex flex-col items-center justify-center gap-3">
               <div
                 style={{
                   opacity: c1Op,
@@ -2827,7 +2826,7 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
                   />
                 ) : (
                   <div className={`w-full h-full flex items-center justify-center rounded-2xl border px-4 font-mono text-xs text-center ${badgeCls}`}>
-                    Place your animation at <strong>public{activeVideoSrc}</strong> and refresh <strong>localhost:5173</strong>.
+                    Place your animation at <strong>public{activeVideoSrc}</strong> and refresh.
                   </div>
                 )}
               </div>
@@ -2842,7 +2841,7 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
             <div
               style={{
                 opacity: c2Op,
-                transform: `translate3d(0, ${(1 - c2Op) * 20}px, 0) scale(${0.94 + c2Op * 0.06})`,
+                transform: `translate3d(0, ${(1 - c2Op) * 16}px, 0) scale(${0.95 + c2Op * 0.05})`,
                 pointerEvents: activeChapter === 1 ? 'auto' : 'none',
               }}
               className="absolute inset-0 flex items-center justify-center"
@@ -2867,7 +2866,7 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
             <div
               style={{
                 opacity: c3Op,
-                transform: `translate3d(0, ${(1 - c3Op) * 24}px, 0) scale(${0.92 + c3Op * 0.08})`,
+                transform: `translate3d(0, ${(1 - c3Op) * 16}px, 0) scale(${0.95 + c3Op * 0.05})`,
                 pointerEvents: activeChapter === 2 ? 'auto' : 'none',
               }}
               className="absolute inset-0 flex items-center justify-center"
@@ -2885,7 +2884,7 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
             <div
               style={{
                 opacity: c4Op,
-                transform: `translate3d(0, ${(1 - c4Op) * 24}px, 0) scale(${0.92 + c4Op * 0.08})`,
+                transform: `translate3d(0, ${(1 - c4Op) * 16}px, 0) scale(${0.95 + c4Op * 0.05})`,
                 pointerEvents: activeChapter === 3 ? 'auto' : 'none',
               }}
               className="absolute inset-0 flex items-center justify-center"
@@ -2902,7 +2901,7 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
           </div>
         </div>
 
-        {/* Right Side Vertical Chapter Rail */}
+        {/* Right Side Vertical Chapter Rail (Desktop Only) */}
         <div className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 flex-col items-center gap-3">
           {HERO_CHAPTER_META.map((ch, idx) => {
             const isAct = activeChapter === idx;
@@ -2922,9 +2921,6 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
             );
           })}
         </div>
-
-        {/* Bottom Interactive Chapter Progress Bar */}
-        
       </div>
     </section>
   );
@@ -3771,6 +3767,11 @@ function SolutionsStageSection({ darkMode, reduced, onOpenBooking }) {
   const [solState, setSolState] = useState({ active: 0, prev: 0 });
   const [isDesktop, setIsDesktop] = useState(false);
 
+  // Mobile-only touch swipe state
+  const touchStartRef = useRef({ x: 0, y: 0, locking: null });
+  const [dragX, setDragX] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+
   const total = SOLUTIONS_PANELS.length;
   const activeIdx = solState.active;
   const prevIdx = solState.prev;
@@ -3790,6 +3791,43 @@ function SolutionsStageSection({ darkMode, reduced, onOpenBooking }) {
   };
 
   const stepBy = (dir) => selectIndex(activeIdx + dir);
+
+  const handleTouchStart = (e) => {
+    if (!e.touches?.[0]) return;
+    touchStartRef.current = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+      locking: null,
+    };
+    setIsDragging(true);
+    setDragX(0);
+  };
+
+  const handleTouchMove = (e) => {
+    if (!e.touches?.[0]) return;
+    const dx = e.touches[0].clientX - touchStartRef.current.x;
+    const dy = e.touches[0].clientY - touchStartRef.current.y;
+
+    if (!touchStartRef.current.locking) {
+      if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
+        touchStartRef.current.locking = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      }
+    }
+
+    if (touchStartRef.current.locking === 'x') {
+      setDragX(Math.max(-130, Math.min(130, dx)));
+    }
+  };
+
+  const handleTouchEnd = () => {
+    if (touchStartRef.current.locking === 'x') {
+      if (dragX <= -42) stepBy(1);
+      else if (dragX >= 42) stepBy(-1);
+    }
+    setIsDragging(false);
+    setDragX(0);
+    touchStartRef.current.locking = null;
+  };
 
   const getRel = (idx, center) => {
     let d = (idx - center) % total;
@@ -3869,32 +3907,40 @@ function SolutionsStageSection({ darkMode, reduced, onOpenBooking }) {
     };
   };
 
-  const activePanel = SOLUTIONS_PANELS[activeIdx];
-  const activeTheme = SOLUTION_THEMES[activePanel.visual] || { neon: '#3B82F6', rgb: '59, 130, 246' };
+  // Mobile 3-card peek deck: Previous (-1), Active (0), Next (+1)
+  const mobileSlides = [-1, 0, 1].map((offset) => {
+    const idx = (activeIdx + offset + total) % total;
+    return { offset, idx, panel: SOLUTIONS_PANELS[idx] };
+  });
 
   return (
-    <section id="solutions" className="scroll-mt-24 py-10 lg:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5">
-        <div className="space-y-1.5">
+    <section id="solutions" className="scroll-mt-24 py-6 lg:py-7 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 mb-3">
+        <div className="space-y-1">
           <SectionEyebrow label="Solutions" />
-          <h2 className="font-display font-bold text-3xl sm:text-5xl text-[var(--ink)] leading-tight">
+          <h2 className="font-display font-bold text-2xl sm:text-3xl xl:text-[38px] text-[var(--ink)] leading-tight">
             Built to Fit.{' '}
-            <span className="font-serif-lux italic font-medium text-[var(--accent)]">
+            <span className="font-serif-lux font-bold text-[var(--accent)]">
               Engineered to Scale.
             </span>
           </h2>
         </div>
 
-        <span className="font-mono text-xs font-bold text-[var(--muted)] shrink-0 px-3 py-1 rounded-full bg-[var(--surface)] border border-[var(--border)] self-start lg:self-end">
-          {String(activeIdx + 1).padStart(2, '0')} <span className="opacity-50">/</span>{' '}
-          {String(total).padStart(2, '0')}
-        </span>
+        <div className="flex items-center gap-2 self-start lg:self-end">
+          <span className="lg:hidden font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">
+            Swipe ↔
+          </span>
+          <span className="font-mono text-xs font-bold text-[var(--muted)] shrink-0 px-3 py-1 rounded-full bg-[var(--surface)] border border-[var(--border)]">
+            {String(activeIdx + 1).padStart(2, '0')} <span className="opacity-50">/</span>{' '}
+            {String(total).padStart(2, '0')}
+          </span>
+        </div>
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-3">
         {isDesktop ? (
           <div
-            className="relative w-full h-[512px] xl:h-[536px] overflow-hidden -mx-1 px-1 py-2"
+            className="relative w-full h-[430px] xl:h-[455px] overflow-hidden -mx-1 px-1 py-1.5"
             aria-live="polite"
           >
             {SOLUTIONS_PANELS.map((p, idx) => {
@@ -3945,8 +3991,8 @@ function SolutionsStageSection({ darkMode, reduced, onOpenBooking }) {
                       ? `0 30px 72px -24px rgba(${theme.rgb}, ${darkMode ? '0.46' : '0.30'}), inset 0 1px 0 rgba(255,255,255,${darkMode ? '0.12' : '0.95'})`
                       : `0 16px 38px -22px rgba(${theme.rgb}, ${darkMode ? '0.24' : '0.16'}), inset 0 1px 0 rgba(255,255,255,${darkMode ? '0.08' : '0.85'})`,
                   }}
-                  className={`sol-orbit-card group absolute top-2 bottom-2 overflow-hidden rounded-3xl border text-[var(--ink)] flex flex-col justify-between ${
-                    isActive ? 'p-5 xl:p-6' : 'p-3.5 xl:p-4 cursor-pointer hover:brightness-[1.03]'
+                  className={`sol-orbit-card group absolute top-1.5 bottom-1.5 overflow-hidden rounded-3xl border text-[var(--ink)] flex flex-col justify-between ${
+                    isActive ? 'p-4 xl:p-5' : 'p-3 xl:p-3.5 cursor-pointer hover:brightness-[1.03]'
                   }`}
                 >
                   <span
@@ -3963,26 +4009,26 @@ function SolutionsStageSection({ darkMode, reduced, onOpenBooking }) {
                     style={{
                       background: `radial-gradient(90% 42% at 50% 0%, rgba(${theme.rgb}, ${isActive ? '0.30' : '0.20'}), transparent 72%)`,
                     }}
-                    className="pointer-events-none absolute inset-x-0 top-0 h-36 z-0 transition-opacity duration-700"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-32 z-0 transition-opacity duration-700"
                   />
 
-                  <div className="relative z-10 flex items-center justify-between gap-1.5 shrink-0 mb-2.5 pt-1">
+                  <div className="relative z-10 flex items-center justify-between gap-1.5 shrink-0 mb-2 pt-0.5">
                     <div
                       style={{
                         borderColor: `rgba(${theme.rgb}, 0.35)`,
                         backgroundColor: darkMode ? `rgba(${theme.rgb}, 0.14)` : `rgba(${theme.rgb}, 0.10)`,
                       }}
-                      className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border min-w-0"
+                      className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full border min-w-0"
                     >
                       <span
                         style={{ color: darkMode ? theme.neon : '#0B1226' }}
-                        className="font-mono text-[11px] font-bold shrink-0"
+                        className="font-mono text-[10.5px] font-bold shrink-0"
                       >
                         {p.num}
                       </span>
                       <span
                         style={{ color: darkMode ? '#F5F3EE' : '#0B1226' }}
-                        className={`font-mono text-[10px] font-bold uppercase tracking-wider truncate transition-all duration-500 ${
+                        className={`font-mono text-[9.5px] font-bold uppercase tracking-wider truncate transition-all duration-500 ${
                           isActive ? 'max-w-[200px] opacity-100' : 'max-w-0 opacity-0'
                         }`}
                       >
@@ -3997,7 +4043,7 @@ function SolutionsStageSection({ darkMode, reduced, onOpenBooking }) {
                           color: theme.neon,
                           boxShadow: `0 0 14px -4px rgba(${theme.rgb}, 0.65)`,
                         }}
-                        className={`px-2.5 py-1 rounded-full bg-[#070C1B] border font-mono text-[9.5px] font-bold tracking-[0.14em] transition-all duration-500 ${
+                        className={`px-2.5 py-0.5 rounded-full bg-[#070C1B] border font-mono text-[9px] font-bold tracking-[0.14em] transition-all duration-500 ${
                           isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-90 pointer-events-none absolute'
                         }`}
                       >
@@ -4008,13 +4054,13 @@ function SolutionsStageSection({ darkMode, reduced, onOpenBooking }) {
                           borderColor: `rgba(${theme.rgb}, 0.38)`,
                           color: darkMode ? theme.neon : '#0B1226',
                         }}
-                        className={`w-7 h-7 rounded-full bg-white/75 dark:bg-white/5 border flex items-center justify-center transition-all duration-500 ${
+                        className={`w-6 h-6 rounded-full bg-white/75 dark:bg-white/5 border flex items-center justify-center transition-all duration-500 ${
                           isActive
                             ? 'opacity-0 scale-75 rotate-45 pointer-events-none absolute'
                             : 'opacity-100 scale-100 group-hover:scale-110'
                         }`}
                       >
-                        <Plus className="w-3.5 h-3.5" />
+                        <Plus className="w-3 h-3" />
                       </span>
                     </div>
                   </div>
@@ -4023,7 +4069,7 @@ function SolutionsStageSection({ darkMode, reduced, onOpenBooking }) {
                     <SolutionForegroundImage kind={p.visual} alt={p.title} isActive={isActive} />
                   </div>
 
-                  <div className="relative z-10 flex-1 flex flex-col justify-between pt-3 min-h-0">
+                  <div className="relative z-10 flex-1 flex flex-col justify-between pt-2.5 min-h-0">
                     <div
                       style={{
                         transition: isActive
@@ -4032,40 +4078,40 @@ function SolutionsStageSection({ darkMode, reduced, onOpenBooking }) {
                         opacity: isActive ? 1 : 0,
                         transform: isActive ? 'translate3d(0, 0, 0)' : 'translate3d(0, 12px, 0)',
                       }}
-                      className={`flex flex-col justify-between gap-2.5 h-full ${
+                      className={`flex flex-col justify-between gap-2 h-full ${
                         isActive ? 'relative pointer-events-auto' : 'absolute inset-0 pointer-events-none'
                       }`}
                     >
-                      <div className="space-y-1">
-                        <h3 className="font-display font-bold text-2xl xl:text-[26px] leading-tight tracking-[-0.02em] text-[var(--ink)]">
+                      <div className="space-y-0.5">
+                        <h3 className="font-display font-bold text-xl xl:text-[22px] leading-tight tracking-[-0.025em] text-[var(--ink)]">
                           {p.title}
                         </h3>
-                        <p className="text-[13.5px] xl:text-[14px] text-[var(--muted)] leading-relaxed max-w-2xl">
+                        <p className="text-[12.5px] xl:text-[13px] text-[var(--muted)] leading-snug max-w-2xl">
                           {p.desc}
                         </p>
                       </div>
 
                       <div
                         style={{ borderColor: `rgba(${theme.rgb}, 0.22)` }}
-                        className="grid grid-cols-2 gap-x-4 gap-y-1.5 py-2 border-y"
+                        className="grid grid-cols-2 gap-x-4 gap-y-1 py-1.5 border-y"
                       >
                         {p.bullets.map((b) => (
-                          <div key={b} className="flex items-center gap-2 text-xs xl:text-[13px] font-medium text-[var(--ink)]">
+                          <div key={b} className="flex items-center gap-2 text-[11.5px] xl:text-[12px] font-medium text-[var(--ink)]">
                             <span style={{ color: theme.neon }} className="font-bold shrink-0">✓</span>
                             <span className="truncate">{b}</span>
                           </div>
                         ))}
                       </div>
 
-                      <div className="flex items-end justify-between gap-3 pt-0.5">
+                      <div className="flex items-end justify-between gap-3">
                         <div>
                           <div
                             style={{ color: darkMode ? theme.neon : '#0B1226' }}
-                            className="font-display font-bold text-2xl xl:text-3xl leading-none"
+                            className="font-display font-bold text-xl xl:text-2xl leading-none"
                           >
                             {p.metric.value}
                           </div>
-                          <div className="text-[11.5px] text-[var(--muted)] mt-1">{p.metric.label}</div>
+                          <div className="text-[10.5px] text-[var(--muted)] mt-0.5">{p.metric.label}</div>
                         </div>
                         <MagneticButton
                           onClick={(e) => {
@@ -4076,14 +4122,14 @@ function SolutionsStageSection({ darkMode, reduced, onOpenBooking }) {
                             borderColor: `rgba(${theme.rgb}, 0.55)`,
                             boxShadow: `0 12px 28px -10px rgba(${theme.rgb}, 0.45)`,
                           }}
-                          className={`inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer border shrink-0 ${
+                          className={`inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full text-xs font-semibold transition cursor-pointer border shrink-0 ${
                             darkMode
                               ? 'bg-[#0B1226] text-[#F5F3EE] hover:bg-[#132044]'
                               : 'bg-[#0B1226] text-[#F5F3EE] hover:bg-[#1D349A]'
                           }`}
                         >
-                          {p.cta}
-                          <ArrowRight style={{ color: theme.neon }} className="w-4 h-4" />
+                          {p.cta || 'Get a Quote'}
+                          <ArrowRight style={{ color: theme.neon }} className="w-3.5 h-3.5" />
                         </MagneticButton>
                       </div>
                     </div>
@@ -4096,29 +4142,29 @@ function SolutionsStageSection({ darkMode, reduced, onOpenBooking }) {
                         opacity: isActive ? 0 : 1,
                         transform: isActive ? 'translate3d(0, 8px, 0)' : 'translate3d(0, 0, 0)',
                       }}
-                      className={`flex flex-col justify-end gap-2 mt-auto pb-0.5 ${
+                      className={`flex flex-col justify-end gap-1.5 mt-auto pb-0.5 ${
                         isActive ? 'absolute inset-x-0 bottom-0 pointer-events-none' : 'relative'
                       }`}
                     >
                       <span
                         style={{ color: darkMode ? theme.neon : '#0B1226' }}
-                        className="font-mono text-[9.5px] font-bold tracking-[0.12em] uppercase truncate"
+                        className="font-mono text-[9px] font-bold tracking-[0.12em] uppercase truncate"
                       >
                         {p.metric.value}
                       </span>
-                      <h3 className="font-display font-bold text-[14.5px] leading-snug text-[var(--ink)]">
+                      <h3 className="font-display font-bold text-[13.5px] leading-snug text-[var(--ink)]">
                         {p.short}
                       </h3>
-                      <p className="text-[11.5px] text-[var(--muted)] line-clamp-4 leading-relaxed">
+                      <p className="text-[11px] text-[var(--muted)] line-clamp-3 leading-snug">
                         {p.desc}
                       </p>
                       <div
                         style={{ color: darkMode ? theme.neon : '#1D349A' }}
-                        className="pt-1.5 inline-flex items-center gap-1 font-mono text-[9.5px] font-bold uppercase tracking-wider group-hover:translate-x-0.5 transition-transform duration-300"
+                        className="pt-1 inline-flex items-center gap-1 font-mono text-[9px] font-bold uppercase tracking-wider group-hover:translate-x-0.5 transition-transform duration-300"
                       >
                         {rel === -1 ? (
                           <>
-                            <ChevronLeft className="w-3.5 h-3.5" /> Focus
+                            <ChevronLeft className="w-3 h-3" /> Focus
                           </>
                         ) : (
                           <>
@@ -4133,62 +4179,111 @@ function SolutionsStageSection({ darkMode, reduced, onOpenBooking }) {
             })}
           </div>
         ) : (
-          <div className="space-y-3" aria-live="polite">
-            <article
-              key={activePanel.num}
-              style={{
-                background: darkMode
-                  ? `linear-gradient(175deg, rgba(${activeTheme.rgb}, 0.24) 0%, rgba(${activeTheme.rgb}, 0.06) 44%, #080E1F 100%)`
-                  : `linear-gradient(175deg, rgba(${activeTheme.rgb}, 0.18) 0%, rgba(${activeTheme.rgb}, 0.05) 48%, #FCFBF8 100%)`,
-                borderColor: `rgba(${activeTheme.rgb}, ${darkMode ? '0.68' : '0.48'})`,
-              }}
-              className="testi-reveal relative overflow-hidden rounded-3xl border p-5 space-y-4"
-            >
-              <span
-                aria-hidden="true"
-                style={{
-                  background: `linear-gradient(90deg, rgba(${activeTheme.rgb}, 0.25) 0%, ${activeTheme.neon} 50%, rgba(${activeTheme.rgb}, 0.25) 100%)`,
-                  boxShadow: `0 0 18px 1px rgba(${activeTheme.rgb}, 0.75)`,
-                }}
-                className="pointer-events-none absolute inset-x-0 top-0 h-[3.5px]"
-              />
-              <div className="flex items-center justify-between gap-2 pt-1">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--ink)]">
-                  {activePanel.num} · {activePanel.short}
-                </span>
-                <span
-                  style={{ color: activeTheme.neon, borderColor: `rgba(${activeTheme.rgb}, 0.5)` }}
-                  className="px-2.5 py-0.5 rounded-full bg-[#070C1B] border font-mono text-[9px] font-bold"
-                >
-                  ACTIVE
-                </span>
-              </div>
-              <SolutionForegroundImage kind={activePanel.visual} alt={activePanel.title} isActive />
-              <div className="space-y-1.5">
-                <h3 className="font-display font-bold text-xl text-[var(--ink)]">{activePanel.title}</h3>
-                <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed">{activePanel.desc}</p>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 py-2.5 border-y border-[var(--border)]">
-                {activePanel.bullets.map((b) => (
-                  <div key={b} className="flex items-center gap-2 text-xs font-medium text-[var(--ink)]">
-                    <span style={{ color: activeTheme.neon }} className="font-bold">✓</span>
-                    <span>{b}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="flex items-center justify-between gap-3 pt-1">
-                <div>
-                  <div className="font-display font-bold text-2xl text-[var(--ink)]">{activePanel.metric.value}</div>
-                  <div className="text-[11px] text-[var(--muted)]">{activePanel.metric.label}</div>
-                </div>
-                <MagneticButton
-                  onClick={() => onOpenBooking(activePanel.goal)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0B1226] text-[#F5F3EE] text-xs font-semibold border border-[#C6A86B]/40 cursor-pointer"
-                >
-                  {activePanel.cta} <ArrowRight className="w-4 h-4" />
-                </MagneticButton>
-              </div>
-            </article>
+          /* MOBILE-ONLY SWIPE CAROUSEL WITH PREV & NEXT CARD PREVIEWS */
+          <div
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+            onTouchCancel={handleTouchEnd}
+            className="relative -mx-4 overflow-hidden py-1 touch-pan-y select-none"
+            aria-live="polite"
+          >
+            <div className="relative h-[445px] sm:h-[465px] w-full">
+              {mobileSlides.map(({ offset, idx, panel }) => {
+                const isAct = offset === 0;
+                const th = SOLUTION_THEMES[panel.visual] || { neon: '#3B82F6', rgb: '59, 130, 246' };
+                const baseShiftPct = offset * 87;
+
+                return (
+                  <article
+                    key={`${panel.num}-${offset}`}
+                    onClick={!isAct ? () => selectIndex(idx) : undefined}
+                    role={!isAct ? 'button' : undefined}
+                    tabIndex={!isAct ? 0 : -1}
+                    style={{
+                      left: '8.5%',
+                      width: '83%',
+                      transform: `translate3d(calc(${baseShiftPct}% + ${dragX}px), 0, 0) scale(${isAct ? 1 : 0.93})`,
+                      opacity: isAct ? 1 : 0.62,
+                      zIndex: isAct ? 20 : 10,
+                      transition: isDragging
+                        ? 'none'
+                        : 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease',
+                      background: darkMode
+                        ? `linear-gradient(175deg, rgba(${th.rgb}, ${isAct ? '0.24' : '0.14'}) 0%, rgba(${th.rgb}, 0.06) 44%, #080E1F 100%)`
+                        : `linear-gradient(175deg, rgba(${th.rgb}, ${isAct ? '0.18' : '0.12'}) 0%, rgba(${th.rgb}, 0.05) 48%, #FCFBF8 100%)`,
+                      borderColor: isAct
+                        ? `rgba(${th.rgb}, ${darkMode ? '0.68' : '0.48'})`
+                        : `rgba(${th.rgb}, ${darkMode ? '0.28' : '0.22'})`,
+                    }}
+                    className={`absolute top-0 bottom-0 rounded-3xl border p-4 flex flex-col justify-between overflow-hidden shadow-lg ${
+                      !isAct ? 'cursor-pointer' : ''
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        background: `linear-gradient(90deg, rgba(${th.rgb}, 0.25) 0%, ${th.neon} 50%, rgba(${th.rgb}, 0.25) 100%)`,
+                        boxShadow: `0 0 18px 1px rgba(${th.rgb}, 0.75)`,
+                      }}
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[3.5px]"
+                    />
+
+                    <div className="space-y-3 pt-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--ink)] truncate">
+                          {panel.num} · {panel.short}
+                        </span>
+                        <span
+                          style={{ color: th.neon, borderColor: `rgba(${th.rgb}, 0.5)` }}
+                          className="px-2 py-0.5 rounded-full bg-[#070C1B] border font-mono text-[8.5px] font-bold shrink-0"
+                        >
+                          {isAct ? 'ACTIVE' : offset < 0 ? 'PREV' : 'NEXT'}
+                        </span>
+                      </div>
+
+                      <SolutionForegroundImage kind={panel.visual} alt={panel.title} isActive={isAct} />
+
+                      <div className="space-y-1">
+                        <h3 className="font-display font-bold text-lg text-[var(--ink)] leading-snug">
+                          {panel.title}
+                        </h3>
+                        <p className="text-xs text-[var(--muted)] leading-relaxed line-clamp-3">
+                          {panel.desc}
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-1 py-2 border-y border-[var(--border)]">
+                        {panel.bullets.slice(0, 3).map((b) => (
+                          <div key={b} className="flex items-center gap-2 text-[11.5px] font-medium text-[var(--ink)]">
+                            <span style={{ color: th.neon }} className="font-bold shrink-0">✓</span>
+                            <span className="truncate">{b}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 pt-2">
+                      <div>
+                        <div className="font-display font-bold text-xl text-[var(--ink)] leading-none">
+                          {panel.metric.value}
+                        </div>
+                        <div className="text-[10px] text-[var(--muted)] mt-0.5">{panel.metric.label}</div>
+                      </div>
+                      <MagneticButton
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onOpenBooking(panel.goal);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0B1226] text-[#F5F3EE] text-[11.5px] font-semibold border border-[#C6A86B]/40 cursor-pointer shrink-0"
+                      >
+                        {panel.cta || 'Get a Quote'} <ArrowRight className="w-3.5 h-3.5" />
+                      </MagneticButton>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
         )}
 
@@ -4197,7 +4292,7 @@ function SolutionsStageSection({ darkMode, reduced, onOpenBooking }) {
             type="button"
             onClick={() => stepBy(-1)}
             aria-label="Previous solution"
-            className="w-10 h-10 shrink-0 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--ink)] hover:border-[#C6A86B] transition flex items-center justify-center cursor-pointer active:scale-90"
+            className="w-9 h-9 shrink-0 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--ink)] hover:border-[#C6A86B] transition flex items-center justify-center cursor-pointer active:scale-90"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -4226,7 +4321,7 @@ function SolutionsStageSection({ darkMode, reduced, onOpenBooking }) {
             type="button"
             onClick={() => stepBy(1)}
             aria-label="Next solution"
-            className="w-10 h-10 shrink-0 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--ink)] hover:border-[#C6A86B] transition flex items-center justify-center cursor-pointer active:scale-90"
+            className="w-9 h-9 shrink-0 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--ink)] hover:border-[#C6A86B] transition flex items-center justify-center cursor-pointer active:scale-90"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
