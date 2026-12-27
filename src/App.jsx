@@ -2364,6 +2364,17 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
   const [manualSearchTab, setManualSearchTab] = useState(null);
   const [manualBpIdx, setManualBpIdx] = useState(null);
   const [reducedChapter, setReducedChapter] = useState(0);
+  const [isMobileHero, setIsMobileHero] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(max-width: 1023px)');
+    const sync = () => setIsMobileHero(Boolean(mq.matches));
+    sync();
+    mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, []);
+
   const exactLogo = useExactLogoMask(EXACT_LOGO_SRC);
 
   useEffect(() => {
@@ -2376,7 +2387,7 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
     };
 
     const runScrub = () => {
-      if (HANDSHAKE_MODE !== 'scroll' || reduced || scrubRafRef.current) return;
+      if (HANDSHAKE_MODE !== 'scroll' || reduced || isMobileHero || scrubRafRef.current) return;
       lastTsRef.current = 0;
 
       const step = (now) => {
@@ -2456,8 +2467,12 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
       const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
       const p = Math.max(0, Math.min(1, -rect.top / scrollable));
 
-      if (durationRef.current > 0 && HANDSHAKE_MODE === 'scroll') {
-        const vp = Math.max(0, Math.min(1, p / 0.22));
+      const vp = Math.max(0, Math.min(1, p / 0.22));
+      if (isMobileHero) {
+        if (scrubBarRef.current) {
+          scrubBarRef.current.style.transform = `scaleX(${vp.toFixed(4)})`;
+        }
+      } else if (durationRef.current > 0 && HANDSHAKE_MODE === 'scroll') {
         targetTimeRef.current = Math.max(0, Math.min(durationRef.current - 0.05, vp * durationRef.current));
         runScrub();
       }
@@ -2483,6 +2498,7 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
       if (playPromise && typeof playPromise.then === 'function') {
         playPromise
           .then(() => {
+            if (isMobileHero) return;
             vid.pause();
             const dur = durationRef.current;
             if (dur > 0) {
@@ -2510,7 +2526,7 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
       if (scrollRafRef.current) cancelAnimationFrame(scrollRafRef.current);
       if (scrubRafRef.current) cancelAnimationFrame(scrubRafRef.current);
     };
-  }, [reduced]);
+  }, [reduced, isMobileHero]);
 
   useEffect(() => {
     const v = videoRef.current;
@@ -2538,7 +2554,12 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
     initDoneRef.current = true;
     durationRef.current = v.duration;
     v.muted = true;
-    v.pause();
+    if (isMobileHero && !reduced) {
+   v.play().catch(() => {});
+   setVideoError(false);
+   return;
+ }
+ v.pause();
     setVideoError(false);
 
     let liveVp = savedFractionRef.current;
@@ -2576,11 +2597,17 @@ function ScrollStoryHero({ darkMode, reduced, onOpenBooking }) {
   const effectiveP = reduced ? HERO_CHAPTER_META[reducedChapter].anchor : progress;
   const activeChapter = effectiveP < 0.245 ? 0 : effectiveP < 0.495 ? 1 : effectiveP < 0.745 ? 2 : 3;
 
+  // Mobile only: play smoothly on Chapter 01, pause on Chapters 02–04
   useEffect(() => {
-    if (activeChapter !== 1) setManualBrandPhase(null);
-    if (activeChapter !== 2) setManualSearchTab(null);
-    if (activeChapter !== 3) setManualBpIdx(null);
-  }, [activeChapter]);
+    if (!isMobileHero || reduced) return;
+    const v = videoRef.current;
+    if (!v) return;
+    if (activeChapter === 0) {
+      v.play().catch(() => {});
+    } else {
+      v.pause();
+    }
+  }, [activeChapter, isMobileHero, reduced, activeVideoSrc]);
 
   const chOpacity = (idx) => {
     const ranges = [
