@@ -4188,11 +4188,11 @@ function SolutionsStageSection({ darkMode, reduced, onOpenBooking }) {
             className="relative -mx-4 overflow-hidden py-1 touch-pan-y select-none"
             aria-live="polite"
           >
-            <div className="relative h-[445px] sm:h-[465px] w-full">
+            <div className="relative h-[505px] sm:h-[520px] w-full">
               {mobileSlides.map(({ offset, idx, panel }) => {
                 const isAct = offset === 0;
                 const th = SOLUTION_THEMES[panel.visual] || { neon: '#3B82F6', rgb: '59, 130, 246' };
-                const baseShiftPct = offset * 87;
+                const baseShiftPct = offset * 97;
 
                 return (
                   <article
@@ -4209,6 +4209,7 @@ function SolutionsStageSection({ darkMode, reduced, onOpenBooking }) {
                       transition: isDragging
                         ? 'none'
                         : 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease',
+                      backgroundColor: darkMode ? '#080E1F' : '#FCFBF8',
                       background: darkMode
                         ? `linear-gradient(175deg, rgba(${th.rgb}, ${isAct ? '0.24' : '0.14'}) 0%, rgba(${th.rgb}, 0.06) 44%, #080E1F 100%)`
                         : `linear-gradient(175deg, rgba(${th.rgb}, ${isAct ? '0.18' : '0.12'}) 0%, rgba(${th.rgb}, 0.05) 48%, #FCFBF8 100%)`,
@@ -7244,17 +7245,28 @@ function AkkurateApp() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                {LOCATIONS.map((loc) => (
-                  <div key={loc.city} className="lux-card rounded-2xl p-4 flex items-center gap-3 hover:border-[#C6A86B]/60 transition-colors">
-                    <MapPin className="w-5 h-5 text-[#C6A86B] shrink-0" />
-                    <div>
-                      <div className="font-display font-bold text-[15px] text-[var(--ink)]">{loc.city}</div>
-                      <div className="text-xs text-[var(--muted)]">{loc.area}</div>
+              <div className="grid grid-cols-4 sm:grid-cols-3 gap-2.5 sm:gap-3">
+              {LOCATIONS.map((loc, idx) => (
+                <div
+                  key={loc.city}
+                  className={`lux-card rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3 ${
+                    idx === 2
+                      ? 'col-span-2 col-start-2 sm:col-span-1 sm:col-start-auto'
+                      : 'col-span-2 sm:col-span-1'
+                  }`}
+                >
+                  <MapPin className="w-4 h-4 text-[#C6A86B] shrink-0" />
+                  <div className="min-w-0">
+                    <div className="font-display font-bold text-[13px] sm:text-[15px] text-[var(--ink)] truncate">
+                      {loc.city}
+                    </div>
+                    <div className="text-[11px] sm:text-[12.5px] text-[var(--muted)] truncate">
+                      {loc.area}
                     </div>
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
+            </div>
             </div>
           </div>
         </section>
